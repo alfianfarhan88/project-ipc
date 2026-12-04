@@ -1,0 +1,587 @@
+[
+    {
+        "id": "seed-t1",
+        "regional": 1,
+        "kode": "TK026",
+        "nama": "Toko IPC Tangerang 1",
+        "cabang": "G026",
+        "status": "Up",
+        "latency": "93 ms"
+    },
+    {
+        "id": "seed-t2",
+        "regional": 1,
+        "kode": "TK033",
+        "nama": "Toko IPC Tangerang 2",
+        "cabang": "G033",
+        "status": "Up",
+        "latency": "96 ms"
+    },
+    {
+        "id": "seed-t3",
+        "regional": 1,
+        "kode": "TK107",
+        "nama": "Toko IPC Parung",
+        "cabang": "G107",
+        "status": "Up",
+        "latency": "99 ms"
+    },
+    {
+        "id": "seed-t4",
+        "regional": 1,
+        "kode": "TK113",
+        "nama": "Toko IPC Bogor 1",
+        "cabang": "G113",
+        "status": "Up",
+        "latency": "102 ms"
+    },
+    {
+        "id": "seed-t5",
+        "regional": 1,
+        "kode": "TK117",
+        "nama": "Toko IPC Bogor 2",
+        "cabang": "G117",
+        "status": "Up",
+        "latency": "105 ms"
+    },
+    {
+        "id": "seed-t6",
+        "regional": 1,
+        "kode": "TK157",
+        "nama": "Toko IPC Lebak",
+        "cabang": "G157",
+        "status": "Up",
+        "latency": "108 ms"
+    },
+    {
+        "id": "seed-t7",
+        "regional": 1,
+        "kode": "TK295",
+        "nama": "Toko IPC Sukabumi",
+        "cabang": "G295",
+        "status": "Down",
+        "latency": "111 ms"
+    },
+    {
+        "id": "seed-t8",
+        "regional": 2,
+        "kode": "TK001",
+        "nama": "Toko IPC Jakarta 1",
+        "cabang": "G001",
+        "status": "Up",
+        "latency": "114 ms"
+    },
+    {
+        "id": "seed-t9",
+        "regional": 2,
+        "kode": "TK009",
+        "nama": "Toko IPC Medan",
+        "cabang": "G009",
+        "status": "Up",
+        "latency": "117 ms"
+    },
+    {
+        "id": "seed-t10",
+        "regional": 2,
+        "kode": "TK027",
+        "nama": "Toko IPC Bandung",
+        "cabang": "G027",
+        "status": "Up",
+        "latency": "120 ms"
+    },
+    {
+        "id": "seed-t11",
+        "regional": 2,
+        "kode": "TK049",
+        "nama": "Toko IPC Pekanbaru",
+        "cabang": "G049",
+        "status": "Up",
+        "latency": "123 ms"
+    },
+    {
+        "id": "seed-t12",
+        "regional": 2,
+        "kode": "TK080",
+        "nama": "Toko IPC Purwakarta",
+        "cabang": "G080",
+        "status": "Up",
+        "latency": "126 ms"
+    },
+    {
+        "id": "seed-t13",
+        "regional": 2,
+        "kode": "TK105",
+        "nama": "Toko IPC Bekasi",
+        "cabang": "G105",
+        "status": "Up",
+        "latency": "129 ms"
+    },
+    {
+        "id": "seed-t14",
+        "regional": 2,
+        "kode": "TK116",
+        "nama": "Toko IPC Batam",
+        "cabang": "G116",
+        "status": "Down",
+        "latency": "132 ms"
+    },
+    {
+        "id": "seed-t15",
+        "regional": 2,
+        "kode": "TK137",
+        "nama": "Toko IPC Jakarta 2",
+        "cabang": "G137",
+        "status": "Up",
+        "latency": "135 ms"
+    },
+    {
+        "id": "seed-t16",
+        "regional": 2,
+        "kode": "TK218",
+        "nama": "Toko IPC Nias",
+        "cabang": "G218",
+        "status": "Up",
+        "latency": "138 ms"
+    },
+    {
+        "id": "seed-t17",
+        "regional": 2,
+        "kode": "TK219",
+        "nama": "Toko IPC Tanjung Pinang",
+        "cabang": "G219",
+        "status": "Up",
+        "latency": "141 ms"
+    },
+    {
+        "id": "seed-t18",
+        "regional": 2,
+        "kode": "TK257",
+        "nama": "Toko IPC Stabat",
+        "cabang": "G257",
+        "status": "Up",
+        "latency": "144 ms"
+    },
+    {
+        "id": "seed-t19",
+        "regional": 2,
+        "kode": "TK259",
+        "nama": "Toko IPC Aceh",
+        "cabang": "G259",
+        "status": "Up",
+        "latency": "147 ms"
+    },
+    {
+        "id": "seed-t20",
+        "regional": 2,
+        "kode": "TK289",
+        "nama": "Toko IPC Bandung 2",
+        "cabang": "G289",
+        "status": "Up",
+        "latency": "150 ms"
+    },
+    {
+        "id": "seed-t21",
+        "regional": 3,
+        "kode": "TK005",
+        "nama": "Toko IPC Lampung",
+        "cabang": "G005",
+        "status": "Down",
+        "latency": "153 ms"
+    },
+    {
+        "id": "seed-t22",
+        "regional": 3,
+        "kode": "TK020",
+        "nama": "Toko IPC Yogyakarta",
+        "cabang": "G020",
+        "status": "Up",
+        "latency": "156 ms"
+    },
+    {
+        "id": "seed-t23",
+        "regional": 3,
+        "kode": "TK028",
+        "nama": "Toko IPC Cirebon",
+        "cabang": "G028",
+        "status": "Up",
+        "latency": "159 ms"
+    },
+    {
+        "id": "seed-t24",
+        "regional": 3,
+        "kode": "TK029",
+        "nama": "Toko IPC Palembang",
+        "cabang": "G029",
+        "status": "Up",
+        "latency": "162 ms"
+    },
+    {
+        "id": "seed-t25",
+        "regional": 3,
+        "kode": "TK290",
+        "nama": "Toko IPC Samarinda",
+        "cabang": "G290",
+        "status": "Up",
+        "latency": "165 ms"
+    },
+    {
+        "id": "seed-t26",
+        "regional": 3,
+        "kode": "TK089",
+        "nama": "Toko IPC Semarang 2",
+        "cabang": "G089",
+        "status": "Up",
+        "latency": "168 ms"
+    },
+    {
+        "id": "seed-t27",
+        "regional": 3,
+        "kode": "TK092",
+        "nama": "Toko IPC Banjarmasin",
+        "cabang": "G092",
+        "status": "Up",
+        "latency": "171 ms"
+    },
+    {
+        "id": "seed-t28",
+        "regional": 3,
+        "kode": "TK245",
+        "nama": "Toko IPC Pontianak",
+        "cabang": "G245",
+        "status": "Down",
+        "latency": "174 ms"
+    },
+    {
+        "id": "seed-t29",
+        "regional": 3,
+        "kode": "TK143",
+        "nama": "Toko IPC Jambi",
+        "cabang": "G143",
+        "status": "Up",
+        "latency": "177 ms"
+    },
+    {
+        "id": "seed-t30",
+        "regional": 3,
+        "kode": "TK156",
+        "nama": "Toko IPC Klaten",
+        "cabang": "G156",
+        "status": "Up",
+        "latency": "180 ms"
+    },
+    {
+        "id": "seed-t31",
+        "regional": 3,
+        "kode": "TK165",
+        "nama": "Toko IPC Bengkulu",
+        "cabang": "G165",
+        "status": "Up",
+        "latency": "183 ms"
+    },
+    {
+        "id": "seed-t32",
+        "regional": 3,
+        "kode": "TK801",
+        "nama": "Toko IPC Semarang",
+        "cabang": "G801",
+        "status": "Up",
+        "latency": "186 ms"
+    },
+    {
+        "id": "seed-t33",
+        "regional": 3,
+        "kode": "TK241",
+        "nama": "Toko IPC Bulungan",
+        "cabang": "G241",
+        "status": "Up",
+        "latency": "189 ms"
+    },
+    {
+        "id": "seed-t34",
+        "regional": 3,
+        "kode": "TK242",
+        "nama": "Toko IPC Tarakan",
+        "cabang": "G242",
+        "status": "Up",
+        "latency": "192 ms"
+    },
+    {
+        "id": "seed-t35",
+        "regional": 3,
+        "kode": "TK260",
+        "nama": "Toko IPC Bangka Belitung",
+        "cabang": "G260",
+        "status": "Down",
+        "latency": "195 ms"
+    },
+    {
+        "id": "seed-t36",
+        "regional": 3,
+        "kode": "TK309",
+        "nama": "Toko IPC Purwokerto Supply",
+        "cabang": "G309",
+        "status": "Up",
+        "latency": "198 ms"
+    },
+    {
+        "id": "seed-t37",
+        "regional": 3,
+        "kode": "TK311",
+        "nama": "Toko IPC Pontianak Supply",
+        "cabang": "G311",
+        "status": "Up",
+        "latency": "201 ms"
+    },
+    {
+        "id": "seed-t38",
+        "regional": 3,
+        "kode": "TK312",
+        "nama": "Toko IPC Banjarmasin Supply",
+        "cabang": "G312",
+        "status": "Up",
+        "latency": "204 ms"
+    },
+    {
+        "id": "seed-t39",
+        "regional": 3,
+        "kode": "TK313",
+        "nama": "Toko IPC B.Lampung Supply",
+        "cabang": "G313",
+        "status": "Up",
+        "latency": "207 ms"
+    },
+    {
+        "id": "seed-t40",
+        "regional": 4,
+        "kode": "TK004",
+        "nama": "Toko IPC Jember",
+        "cabang": "G004",
+        "status": "Up",
+        "latency": "210 ms"
+    },
+    {
+        "id": "seed-t41",
+        "regional": 4,
+        "kode": "TK025",
+        "nama": "Toko IPC Malang",
+        "cabang": "G025",
+        "status": "Up",
+        "latency": "213 ms"
+    },
+    {
+        "id": "seed-t42",
+        "regional": 4,
+        "kode": "TK030",
+        "nama": "Toko IPC Makassar",
+        "cabang": "G030",
+        "status": "Down",
+        "latency": "216 ms"
+    },
+    {
+        "id": "seed-t43",
+        "regional": 4,
+        "kode": "TK034",
+        "nama": "Toko IPC Bali",
+        "cabang": "G034",
+        "status": "Up",
+        "latency": "219 ms"
+    },
+    {
+        "id": "seed-t44",
+        "regional": 4,
+        "kode": "TK146",
+        "nama": "Toko IPC Lombok",
+        "cabang": "G146",
+        "status": "Up",
+        "latency": "222 ms"
+    },
+    {
+        "id": "seed-t45",
+        "regional": 4,
+        "kode": "TK148",
+        "nama": "Toko IPC Jombang",
+        "cabang": "G148",
+        "status": "Up",
+        "latency": "225 ms"
+    },
+    {
+        "id": "seed-t46",
+        "regional": 4,
+        "kode": "TK149",
+        "nama": "Toko IPC Kendari",
+        "cabang": "G149",
+        "status": "Up",
+        "latency": "228 ms"
+    },
+    {
+        "id": "seed-t47",
+        "regional": 4,
+        "kode": "TK158",
+        "nama": "Toko IPC Ambon",
+        "cabang": "G158",
+        "status": "Up",
+        "latency": "231 ms"
+    },
+    {
+        "id": "seed-t48",
+        "regional": 4,
+        "kode": "TK174",
+        "nama": "Toko IPC Ternate",
+        "cabang": "G174",
+        "status": "Up",
+        "latency": "234 ms"
+    },
+    {
+        "id": "seed-t49",
+        "regional": 4,
+        "kode": "TK177",
+        "nama": "Toko IPC Palopo",
+        "cabang": "G177",
+        "status": "Down",
+        "latency": "237 ms"
+    },
+    {
+        "id": "seed-t50",
+        "regional": 4,
+        "kode": "TK224",
+        "nama": "Toko IPC Bima",
+        "cabang": "G224",
+        "status": "Up",
+        "latency": "240 ms"
+    },
+    {
+        "id": "seed-t51",
+        "regional": 4,
+        "kode": "TK236",
+        "nama": "Toko IPC Sorong",
+        "cabang": "G236",
+        "status": "Up",
+        "latency": "243 ms"
+    },
+    {
+        "id": "seed-t52",
+        "regional": 4,
+        "kode": "TK237",
+        "nama": "Toko IPC Kupang",
+        "cabang": "G237",
+        "status": "Up",
+        "latency": "246 ms"
+    },
+    {
+        "id": "seed-t53",
+        "regional": 4,
+        "kode": "TK244",
+        "nama": "Toko IPC Manado",
+        "cabang": "G244",
+        "status": "Up",
+        "latency": "249 ms"
+    },
+    {
+        "id": "seed-t54",
+        "regional": 4,
+        "kode": "TK261",
+        "nama": "Toko IPC Jombang 2",
+        "cabang": "G261",
+        "status": "Up",
+        "latency": "252 ms"
+    },
+    {
+        "id": "seed-t55",
+        "regional": 4,
+        "kode": "TK263",
+        "nama": "Toko IPC Jayapura",
+        "cabang": "G263",
+        "status": "Up",
+        "latency": "255 ms"
+    },
+    {
+        "id": "seed-t56",
+        "regional": 4,
+        "kode": "TK265",
+        "nama": "Toko IPC Ende",
+        "cabang": "G265",
+        "status": "Down",
+        "latency": "258 ms"
+    },
+    {
+        "id": "seed-t57",
+        "regional": 4,
+        "kode": "TK267",
+        "nama": "Toko IPC Labuan Bajo",
+        "cabang": "G267",
+        "status": "Up",
+        "latency": "261 ms"
+    },
+    {
+        "id": "seed-t58",
+        "regional": 4,
+        "kode": "TK272",
+        "nama": "Toko IPC Sumba",
+        "cabang": "G272",
+        "status": "Up",
+        "latency": "264 ms"
+    },
+    {
+        "id": "seed-t59",
+        "regional": 4,
+        "kode": "TK273",
+        "nama": "Toko IPC Manokwari",
+        "cabang": "G273",
+        "status": "Up",
+        "latency": "267 ms"
+    },
+    {
+        "id": "seed-t60",
+        "regional": 4,
+        "kode": "TK283",
+        "nama": "Toko IPC Merauke",
+        "cabang": "G283",
+        "status": "Up",
+        "latency": "270 ms"
+    },
+    {
+        "id": "seed-t61",
+        "regional": 4,
+        "kode": "TK288",
+        "nama": "Toko IPC Bali 2",
+        "cabang": "G288",
+        "status": "Up",
+        "latency": "273 ms"
+    },
+    {
+        "id": "seed-t62",
+        "regional": 4,
+        "kode": "TK298",
+        "nama": "Toko IPC Tanjung Alor",
+        "cabang": "G298",
+        "status": "Up",
+        "latency": "276 ms"
+    },
+    {
+        "id": "seed-t63",
+        "regional": 4,
+        "kode": "TK301",
+        "nama": "Toko IPC Surabaya",
+        "cabang": "G301",
+        "status": "Down",
+        "latency": "279 ms"
+    },
+    {
+        "id": "seed-t64",
+        "regional": 4,
+        "kode": "TK305",
+        "nama": "Toko IPC Gresik",
+        "cabang": "G305",
+        "status": "Up",
+        "latency": "282 ms"
+    },
+    {
+        "id": "seed-t65",
+        "regional": 4,
+        "kode": "TK314",
+        "nama": "Toko IPC Gorontalo",
+        "cabang": "G314",
+        "status": "Up",
+        "latency": "285 ms"
+    }
+]

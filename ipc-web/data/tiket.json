@@ -1,0 +1,777 @@
+[
+    {
+        "id": "seed-C-11",
+        "jenis": "CCR",
+        "no": "26IPC31100001",
+        "cabang": "G105",
+        "kode": "Q8ZD",
+        "pic": "Budi Hartono",
+        "kategori": "VSAT Down",
+        "status": "Open",
+        "tanggal": "2026-10-31",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-10-31 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-10-31 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-10",
+        "jenis": "CCR",
+        "no": "26IPC03110002",
+        "cabang": "G080",
+        "kode": "K4M2",
+        "pic": "Rina Wijaya",
+        "kategori": "VSAT Bad Performance",
+        "status": "Resolved",
+        "tanggal": "2026-11-03",
+        "selesai": "2026-11-07",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "Amar Habib Ramadhani",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-07 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-03 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-11-07 15:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-9",
+        "jenis": "CCR",
+        "no": "26IPC06110003",
+        "cabang": "G049",
+        "kode": "W2VE",
+        "pic": "Andi Saputra",
+        "kategori": "VSAT Down",
+        "status": "Inprogress",
+        "tanggal": "2026-11-06",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-06 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-06 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-8",
+        "jenis": "CCR",
+        "no": "26IPC09110004",
+        "cabang": "G027",
+        "kode": "P3XN",
+        "pic": "Dimas Pratama",
+        "kategori": "VSAT Bad Performance",
+        "status": "Open",
+        "tanggal": "2026-11-09",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-09 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-09 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-7",
+        "jenis": "CCR",
+        "no": "26IPC12110005",
+        "cabang": "G009",
+        "kode": "T1A9",
+        "pic": "Sari Lestari",
+        "kategori": "VSAT Down",
+        "status": "Resolved",
+        "tanggal": "2026-11-12",
+        "selesai": "2026-11-17",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-17 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-12 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-11-17 15:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-6",
+        "jenis": "CCR",
+        "no": "26IPC15110006",
+        "cabang": "G001",
+        "kode": "H5LC",
+        "pic": "Budi Hartono",
+        "kategori": "VSAT Bad Performance",
+        "status": "Inprogress",
+        "tanggal": "2026-11-15",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-15 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-15 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-5",
+        "jenis": "CCR",
+        "no": "26IPC18110007",
+        "cabang": "G295",
+        "kode": "B7RW",
+        "pic": "Rina Wijaya",
+        "kategori": "VSAT Down",
+        "status": "Open",
+        "tanggal": "2026-11-18",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-18 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-18 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-4",
+        "jenis": "CCR",
+        "no": "26IPC21110008",
+        "cabang": "G157",
+        "kode": "N6YT",
+        "pic": "Andi Saputra",
+        "kategori": "VSAT Bad Performance",
+        "status": "Resolved",
+        "tanggal": "2026-11-21",
+        "selesai": "2026-11-23",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "Amar Habib Ramadhani",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-23 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-21 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-11-23 15:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-3",
+        "jenis": "CCR",
+        "no": "26IPC24110009",
+        "cabang": "G117",
+        "kode": "Q8ZD",
+        "pic": "Dimas Pratama",
+        "kategori": "VSAT Down",
+        "status": "Inprogress",
+        "tanggal": "2026-11-24",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-24 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-24 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-2",
+        "jenis": "CCR",
+        "no": "26IPC27110010",
+        "cabang": "G113",
+        "kode": "K4M2",
+        "pic": "Sari Lestari",
+        "kategori": "VSAT Bad Performance",
+        "status": "Open",
+        "tanggal": "2026-11-27",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-27 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-27 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-1",
+        "jenis": "CCR",
+        "no": "26IPC30110011",
+        "cabang": "G107",
+        "kode": "W2VE",
+        "pic": "Budi Hartono",
+        "kategori": "VSAT Down",
+        "status": "Resolved",
+        "tanggal": "2026-11-30",
+        "selesai": "2026-12-03",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-12-03 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-30 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-12-03 15:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-C-0",
+        "jenis": "CCR",
+        "no": "26IPC03120012",
+        "cabang": "G033",
+        "kode": "P3XN",
+        "pic": "Rina Wijaya",
+        "kategori": "VSAT Bad Performance",
+        "status": "Inprogress",
+        "tanggal": "2026-12-03",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-12-03 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-12-03 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-14",
+        "jenis": "CO",
+        "no": "26IPC22100001",
+        "cabang": "G218",
+        "kode": "H5LC",
+        "pic": "Andi Saputra",
+        "kategori": "VSAT Bad Performance",
+        "status": "Open",
+        "tanggal": "2026-10-22",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-10-22 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-10-22 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-13",
+        "jenis": "CO",
+        "no": "26IPC25100002",
+        "cabang": "G137",
+        "kode": "B7RW",
+        "pic": "Dimas Pratama",
+        "kategori": "VSAT Down",
+        "status": "Cancel",
+        "tanggal": "2026-10-25",
+        "selesai": "2026-10-28",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-10-28 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-10-25 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-10-28 15:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Cancel"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-12",
+        "jenis": "CO",
+        "no": "26IPC28100003",
+        "cabang": "G116",
+        "kode": "N6YT",
+        "pic": "Sari Lestari",
+        "kategori": "VSAT Bad Performance",
+        "status": "Resolved",
+        "tanggal": "2026-10-28",
+        "selesai": "2026-10-30",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "Amar Habib Ramadhani",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-10-30 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-10-28 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-10-30 15:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-11",
+        "jenis": "CO",
+        "no": "26IPC31100004",
+        "cabang": "G105",
+        "kode": "Q8ZD",
+        "pic": "Budi Hartono",
+        "kategori": "VSAT Down",
+        "status": "Waiting Approval",
+        "tanggal": "2026-10-31",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-10-31 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-10-31 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-10",
+        "jenis": "CO",
+        "no": "26IPC03110005",
+        "cabang": "G080",
+        "kode": "K4M2",
+        "pic": "Rina Wijaya",
+        "kategori": "VSAT Bad Performance",
+        "status": "Inprogress",
+        "tanggal": "2026-11-03",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-03 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-03 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-9",
+        "jenis": "CO",
+        "no": "26IPC06110006",
+        "cabang": "G049",
+        "kode": "W2VE",
+        "pic": "Andi Saputra",
+        "kategori": "VSAT Down",
+        "status": "Open",
+        "tanggal": "2026-11-06",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-06 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-06 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-8",
+        "jenis": "CO",
+        "no": "26IPC09110007",
+        "cabang": "G027",
+        "kode": "P3XN",
+        "pic": "Dimas Pratama",
+        "kategori": "VSAT Bad Performance",
+        "status": "Cancel",
+        "tanggal": "2026-11-09",
+        "selesai": "2026-11-11",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "Amar Habib Ramadhani",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-11 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-09 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-11-11 15:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Status: Open -> Cancel"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-7",
+        "jenis": "CO",
+        "no": "26IPC12110008",
+        "cabang": "G009",
+        "kode": "T1A9",
+        "pic": "Sari Lestari",
+        "kategori": "VSAT Down",
+        "status": "Resolved",
+        "tanggal": "2026-11-12",
+        "selesai": "2026-11-17",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-17 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-12 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-11-17 15:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-6",
+        "jenis": "CO",
+        "no": "26IPC15110009",
+        "cabang": "G001",
+        "kode": "H5LC",
+        "pic": "Budi Hartono",
+        "kategori": "VSAT Bad Performance",
+        "status": "Waiting Approval",
+        "tanggal": "2026-11-15",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-15 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-15 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-5",
+        "jenis": "CO",
+        "no": "26IPC18110010",
+        "cabang": "G295",
+        "kode": "B7RW",
+        "pic": "Rina Wijaya",
+        "kategori": "VSAT Down",
+        "status": "Inprogress",
+        "tanggal": "2026-11-18",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-18 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-18 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-4",
+        "jenis": "CO",
+        "no": "26IPC21110011",
+        "cabang": "G157",
+        "kode": "N6YT",
+        "pic": "Andi Saputra",
+        "kategori": "VSAT Bad Performance",
+        "status": "Open",
+        "tanggal": "2026-11-21",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-11-21 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-21 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-3",
+        "jenis": "CO",
+        "no": "26IPC24110012",
+        "cabang": "G117",
+        "kode": "Q8ZD",
+        "pic": "Dimas Pratama",
+        "kategori": "VSAT Down",
+        "status": "Cancel",
+        "tanggal": "2026-11-24",
+        "selesai": "2026-11-29",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-29 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-24 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-11-29 15:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Cancel"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-2",
+        "jenis": "CO",
+        "no": "26IPC27110013",
+        "cabang": "G113",
+        "kode": "K4M2",
+        "pic": "Sari Lestari",
+        "kategori": "VSAT Bad Performance",
+        "status": "Resolved",
+        "tanggal": "2026-11-27",
+        "selesai": "2026-12-01",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "Amar Habib Ramadhani",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-12-01 15:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-27 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-12-01 15:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Status: Open -> Resolved"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-1",
+        "jenis": "CO",
+        "no": "26IPC30110014",
+        "cabang": "G107",
+        "kode": "W2VE",
+        "pic": "Budi Hartono",
+        "kategori": "VSAT Down",
+        "status": "Waiting Approval",
+        "tanggal": "2026-11-30",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Noval Misbakhus Sururi",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-11-30 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-11-30 08:00:00",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "id": "seed-L-0",
+        "jenis": "CO",
+        "no": "26IPC03120015",
+        "cabang": "G033",
+        "kode": "P3XN",
+        "pic": "Rina Wijaya",
+        "kategori": "VSAT Bad Performance",
+        "status": "Inprogress",
+        "tanggal": "2026-12-03",
+        "selesai": "",
+        "keterangan": "",
+        "oleh": "sistem",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-12-03 08:00:00",
+        "riwayat": [
+            {
+                "waktu": "2026-12-03 08:00:00",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ]
+    },
+    {
+        "cabang": "G080",
+        "kode": "FLIK",
+        "pic": "Hamzah tanggerang",
+        "kategori": "VSAT Down",
+        "keterangan": "modem txcode 4",
+        "id": "eecff09000",
+        "jenis": "CO",
+        "tanggal": "2026-12-04",
+        "selesai": "",
+        "status": "Open",
+        "oleh": "Amar",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "riwayat": [
+            {
+                "waktu": "2026-12-04 01:54:54",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ],
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-12-04 01:54:54",
+        "no": "26IPC04120016"
+    },
+    {
+        "cabang": "G026",
+        "kode": "TULK",
+        "pic": "Sari Lestari",
+        "kategori": "VSAT Down",
+        "keterangan": "DIJARAH",
+        "id": "7022e409f3",
+        "jenis": "CO",
+        "tanggal": "2026-12-04",
+        "selesai": "",
+        "status": "Open",
+        "oleh": "Amar",
+        "noc": "Amar Habib Ramadhani",
+        "ditutup_oleh": "",
+        "riwayat": [
+            {
+                "waktu": "2026-12-04 02:02:44",
+                "oleh": "Amar Habib Ramadhani",
+                "aksi": "Tiket dibuat"
+            }
+        ],
+        "diubah_oleh": "Amar Habib Ramadhani",
+        "diubah_pada": "2026-12-04 02:02:44",
+        "no": "26IPC04120017"
+    }
+]
