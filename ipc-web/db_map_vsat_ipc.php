@@ -1,4 +1,3 @@
 <?php
-$grup = 'DB Map VSAT IPC';
-$deskripsi = 'Data master toko dan VSAT per regional.';
-require __DIR__ . '/includes/ringkasan.php';
+$slug = 'db_map_vsat_ipc';
+require __DIR__ . '/includes/render.php';

@@ -1,5 +1,7 @@
 <?php
+// Halaman masuk. Akun ada di includes/config.php ($AKUN).
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/komponen.php';
 
 if (!empty($_SESSION['login'])) { header('Location: index.php'); exit; }
 
@@ -25,22 +27,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk - <?= APP_NAME ?></title>
+<script>if(localStorage.getItem('tema')==='gelap')document.documentElement.dataset.tema='gelap'</script>
+<link rel="icon" href="assets/img/logo-ipc.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="halaman-login">
-<main class="kotak-login">
-  <div class="kepala-login">
-    <?php include __DIR__ . '/includes/logo.php'; ?>
-    <p>Monitoring VSAT</p>
+<body>
+<?php ikon_sprite(); ?>
+<main class="login">
+  <div class="login-foto">
+    <span class="login-chip"><?= ikon('signal', 'width:15px;height:15px') ?>IPC Network Operations</span>
+    <h1>Monitoring VSAT</h1>
+    <p>Pantau tiket CCR, CO, dan status link toko dalam satu dasbor yang ringkas.</p>
   </div>
-  <form method="post" class="isian" autocomplete="off">
-    <?php if ($galat): ?><div class="pesan salah"><?= e($galat) ?></div><?php endif; ?>
-    <label for="username">Username</label>
-    <input id="username" name="username" type="text" required autofocus value="<?= e($_POST['username'] ?? '') ?>">
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" required>
-    <div class="baris-tombol"><button class="tombol penuh" type="submit">Masuk</button></div>
-  </form>
+  <div class="login-panel"><form class="kotak-login muncul" method="post">
+    <img src="assets/img/logo-ipc.jpeg" alt="IPC">
+    <h2>Selamat datang</h2><p class="subjudul">Masuk untuk melanjutkan ke dasbor.</p>
+    <?php if ($galat): ?><div class="pesan-galat" role="alert" style="margin:20px 0 0"><?= ikon('alert') ?><span><?= e($galat) ?></span></div><?php endif; ?>
+    <div class="tumpuk">
+      <div class="field"><label for="u">Username</label><input id="u" name="username" type="text" autocomplete="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>"></div>
+      <div class="field"><label for="p">Password</label><div class="sandi"><input id="p" name="password" type="password" autocomplete="current-password" required><button class="ikon-tombol" type="button" id="lihat-sandi" aria-label="Tampilkan password" aria-pressed="false"><?= ikon('mata') ?></button></div></div>
+      <button class="tombol" style="height:44px;margin-top:8px">Masuk</button>
+    </div>
+    <p class="subjudul" style="margin-top:24px;font-size:12px">&copy; <?= date('Y') ?> IPC. Sistem internal</p>
+  </form></div>
 </main>
+<script>
+// Tampilkan / sembunyikan password.
+document.getElementById('lihat-sandi').onclick = function () {
+  var p = document.getElementById('p'), buka = p.type === 'password';
+  p.type = buka ? 'text' : 'password';
+  this.setAttribute('aria-pressed', buka);
+  this.setAttribute('aria-label', buka ? 'Sembunyikan password' : 'Tampilkan password');
+  this.querySelector('use').setAttribute('href', buka ? '#mata-tutup' : '#mata');
+};
+</script>
 </body>
 </html>

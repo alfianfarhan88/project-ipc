@@ -33,9 +33,13 @@ function csrf_cek() {
     return isset($_POST['csrf'], $_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $_POST['csrf']);
 }
 
-function flash($pesan, $jenis = 'ok') { $_SESSION['flash'] = [$jenis, $pesan]; }
+// Pesan sesudah pindah halaman, tampil sebagai toast. $jenis: ok, info, salah.
+function flash($pesan, $jenis = 'ok', $judul = '') {
+    $_SESSION['flash'] = [$jenis, $pesan, $judul !== '' ? $judul : ($jenis === 'salah' ? 'Gagal' : 'Berhasil')];
+}
 
-// Hanya menerima nama file PHP biasa, supaya tidak bisa dipakai untuk lompat ke alamat lain.
+// Hanya menerima nama file PHP di folder ini, boleh dengan query sederhana (saringan tabel),
+// supaya tidak bisa dipakai untuk lompat ke alamat lain.
 function halaman_aman($nama, $default = 'index.php') {
-    return preg_match('/^[a-z0-9_]+\.php$/', (string)$nama) ? $nama : $default;
+    return preg_match('/^[a-z0-9_]+\.php(\?[\w\-.=&%+]*)?$/D', (string)$nama) ? $nama : $default;
 }

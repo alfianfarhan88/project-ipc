@@ -46,7 +46,7 @@ function seed_awal($nama) {
                 $hasil[] = $r;
             }
         }
-    } else {
+    } elseif ($nama === 'toko') {
         // Satu toko contoh per cabang. Regional ikut region cabangnya.
         $n = 0;
         foreach ($master_cabang as $kc => $c) {
@@ -161,11 +161,30 @@ function durasi($r) {
     return ($d->y * 12 + $d->m) . ' bulan, ' . $d->d . ' hari';
 }
 
-// Kolom tabel tiket, ditambah kolom NOC (nama akun yang membuat tiket).
-function kolom_tiket_lengkap($awalan) {
-    $k = kolom_tiket($awalan);
-    array_splice($k, 6, 0, ['NOC']);
-    return $k;
+// Tiket yang belum Resolved/Cancel.
+function berjalan(array $r) { return !in_array($r['status'], ['Resolved', 'Cancel'], true); }
+
+// Lama tiket dalam hari: dari tanggal dibuka sampai selesai (atau hari ini kalau masih berjalan).
+function umur_hari(array $r) {
+    return (int)(new DateTime($r['tanggal']))->diff(new DateTime(!empty($r['selesai']) ? $r['selesai'] : 'today'))->days;
+}
+
+// Tren dashboard: jumlah tiket masuk (tanggal) dan selesai (selesai) per hari, 365 hari terakhir.
+// Hasil: ['CCR' => [masuk[365], selesai[365]], 'CO' => ...], indeks 364 = hari ini.
+// Nanti dengan database: SELECT tanggal, COUNT(*) ... WHERE tanggal >= ? GROUP BY jenis, tanggal (begitu juga selesai).
+function tren_harian() {
+    $kosong = [array_fill(0, 365, 0), array_fill(0, 365, 0)];
+    $out = ['CCR' => $kosong, 'CO' => $kosong];
+    $hari_ini = strtotime('today');
+    foreach (store_baca('tiket') as $r) {
+        if (!isset($out[$r['jenis']])) continue;
+        foreach (['tanggal', 'selesai'] as $i => $k) {
+            if (empty($r[$k])) continue;
+            $lalu = (int)round(($hari_ini - strtotime($r[$k])) / 86400);
+            if ($lalu >= 0 && $lalu < 365) $out[$r['jenis']][$i][364 - $lalu]++;
+        }
+    }
+    return $out;
 }
 
 // Catat kegiatan pada tiket. Nama diambil otomatis dari akun yang sedang login.
@@ -183,9 +202,6 @@ function riwayat_teks($r) {
     return implode('; ', $t);
 }
 
-function tiket_baris($r) {
-    return [$r['no'], cabang_label($r['cabang']), $r['kode'], $r['pic'], $r['kategori'], $r['status'], $r['noc'] ?? ($r['oleh'] ?? '-'), durasi($r)];
-}
 
 /* ---------- toko ---------- */
 
@@ -209,6 +225,34 @@ function toko_filter($reg = 0) {
     return $d;
 }
 
-function toko_baris($r) {
-    return [$r['kode'], $r['nama'], cabang_label($r['cabang'] ?? ($r['kota'] ?? '-')), $r['status'], $r['latency'], $r['lat'] . ', ' . $r['lng']];
+// Lama toko down dalam menit, dari down_sejak (diisi saat status diubah ke Down). null = tidak diketahui.
+function toko_down_menit(array $r) {
+    if ($r['status'] !== 'Down' || empty($r['down_sejak'])) return null;
+    return max(0, intdiv(time() - strtotime($r['down_sejak']), 60));
+}
+
+// Toko down, paling lama down di atas; yang lamanya tidak diketahui di bawah.
+function toko_down(array $toko) {
+    $d = array_values(array_filter($toko, function ($x) { return $x['status'] === 'Down'; }));
+    usort($d, function ($a, $b) { return [empty($a['down_sejak']), $a['down_sejak'] ?? ''] <=> [empty($b['down_sejak']), $b['down_sejak'] ?? '']; });
+    return $d;
+}
+
+/* ---------- angka menu (lencana menu samping dan kartu ringkasan) ---------- */
+
+// Jumlah data di halaman menu: tiket = jumlah tiket di halaman itu, peta = toko down, DB = semua toko. null = tanpa angka.
+function jumlah_halaman($file) {
+    global $pages;
+    static $tiket = null, $toko = [];
+    $p = $pages[basename($file, '.php')] ?? null;
+    if (!$p) return null;
+    if ($p['tipe'] === 'tiket') {
+        $tiket = $tiket ?? store_baca('tiket');
+        return count(array_filter($tiket, function ($x) use ($p) { return $x['jenis'] === $p['jenis'] && in_array($x['status'], $p['stat'], true); }));
+    }
+    if ($p['tipe'] === 'peta' || $p['tipe'] === 'tabel_db') {
+        $toko[$p['reg']] = $toko[$p['reg']] ?? toko_filter($p['reg']);
+        return $p['tipe'] === 'peta' ? count(toko_down($toko[$p['reg']])) : count($toko[$p['reg']]);
+    }
+    return null;
 }

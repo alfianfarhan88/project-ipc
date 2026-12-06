@@ -215,52 +215,32 @@
         ]
     },
     {
-        "id": "seed-C-3",
-        "jenis": "CCR",
-        "no": "26IPC24110009",
-        "cabang": "G117",
-        "kode": "Q8ZD",
-        "pic": "Dimas Pratama",
-        "kategori": "VSAT Down",
-        "status": "Inprogress",
-        "tanggal": "2026-11-24",
-        "selesai": "",
-        "keterangan": "",
-        "oleh": "sistem",
-        "noc": "Noval Misbakhus Sururi",
-        "ditutup_oleh": "",
-        "diubah_oleh": "Noval Misbakhus Sururi",
-        "diubah_pada": "2026-11-24 08:00:00",
-        "riwayat": [
-            {
-                "waktu": "2026-11-24 08:00:00",
-                "oleh": "Noval Misbakhus Sururi",
-                "aksi": "Tiket dibuat"
-            }
-        ]
-    },
-    {
-        "id": "seed-C-2",
-        "jenis": "CCR",
-        "no": "26IPC27110010",
         "cabang": "G113",
         "kode": "K4M2",
         "pic": "Sari Lestari",
         "kategori": "VSAT Bad Performance",
-        "status": "Open",
+        "status": "Waiting Approval",
+        "keterangan": "",
+        "id": "seed-C-2",
+        "jenis": "CCR",
+        "no": "26IPC27110010",
         "tanggal": "2026-11-27",
         "selesai": "",
-        "keterangan": "",
         "oleh": "sistem",
         "noc": "Amar Habib Ramadhani",
         "ditutup_oleh": "",
-        "diubah_oleh": "Amar Habib Ramadhani",
-        "diubah_pada": "2026-11-27 08:00:00",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-12-06 16:55:47",
         "riwayat": [
             {
                 "waktu": "2026-11-27 08:00:00",
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-12-06 16:55:47",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Waiting Approval"
             }
         ]
     },
@@ -295,27 +275,37 @@
         ]
     },
     {
-        "id": "seed-C-0",
-        "jenis": "CCR",
-        "no": "26IPC03120012",
         "cabang": "G033",
         "kode": "P3XN",
         "pic": "Rina Wijaya",
         "kategori": "VSAT Bad Performance",
-        "status": "Inprogress",
-        "tanggal": "2026-12-03",
-        "selesai": "",
+        "status": "Resolved",
         "keterangan": "",
+        "id": "seed-C-0",
+        "jenis": "CCR",
+        "no": "26IPC03120012",
+        "tanggal": "2026-12-03",
+        "selesai": "2026-12-06",
         "oleh": "sistem",
         "noc": "Amar Habib Ramadhani",
-        "ditutup_oleh": "",
-        "diubah_oleh": "Amar Habib Ramadhani",
-        "diubah_pada": "2026-12-03 08:00:00",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-12-06 16:55:37",
         "riwayat": [
             {
                 "waktu": "2026-12-03 08:00:00",
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-12-06 16:55:28",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Inprogress -> Open"
+            },
+            {
+                "waktu": "2026-12-06 16:55:37",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Resolved"
             }
         ]
     },
@@ -754,12 +744,12 @@
         "kode": "TULK",
         "pic": "Sari Lestari",
         "kategori": "VSAT Down",
+        "status": "Open",
         "keterangan": "DIJARAH",
         "id": "7022e409f3",
         "jenis": "CO",
         "tanggal": "2026-12-04",
         "selesai": "",
-        "status": "Open",
         "oleh": "Amar",
         "noc": "Amar Habib Ramadhani",
         "ditutup_oleh": "",
@@ -768,10 +758,20 @@
                 "waktu": "2026-12-04 02:02:44",
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Tiket dibuat"
+            },
+            {
+                "waktu": "2026-12-06 16:57:12",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Inprogress"
+            },
+            {
+                "waktu": "2026-12-06 16:57:41",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Inprogress -> Open"
             }
         ],
-        "diubah_oleh": "Amar Habib Ramadhani",
-        "diubah_pada": "2026-12-04 02:02:44",
+        "diubah_oleh": "Noval Misbakhus Sururi",
+        "diubah_pada": "2026-12-06 16:57:41",
         "no": "26IPC04120017"
     }
 ]

@@ -1,5 +1,9 @@
 <?php
-// Ubah tiket (CCR/CO) dan tambah/ubah data toko.
+/*
+ * Ubah tiket (CCR/CO) dan tambah/ubah data toko.
+ * GET: t = tiket|toko, id (kosong + t=toko = tambah toko, reg = regional awal), kembali = halaman asal (halaman_aman).
+ * Ubah status cepat dari laci detail juga dikirim ke sini (form #form-status di layout_bottom.php).
+ */
 require_once __DIR__ . '/includes/auth.php';
 wajib_login();
 require_once __DIR__ . '/includes/data.php';
@@ -11,7 +15,7 @@ $id = $_GET['id'] ?? '';
 $kembali = halaman_aman($_GET['kembali'] ?? '');
 $tambah = ($t === 'toko' && $id === '');
 
-function pergi($pesan, $kembali, $jenis = 'salah') { flash($pesan, $jenis); header('Location: ' . $kembali); exit; }
+function pergi($pesan, $kembali, $jenis = 'salah', $judul_toast = '') { flash($pesan, $jenis, $judul_toast); header('Location: ' . $kembali); exit; }
 
 if ($t === 'tiket') {
     if (!bisa_input()) pergi('Akun ini tidak boleh mengubah data.', $kembali);
@@ -20,11 +24,10 @@ if ($t === 'tiket') {
     $fields = field_tiket($rec['jenis'], true);
     $judul = 'Ubah ' . $rec['no'];
     $nama = 'tiket';
-    $riwayat = $rec['riwayat'] ?? [];
 } elseif ($t === 'toko') {
     if (!bisa_kelola()) pergi('Hanya admin yang bisa mengelola data toko.', $kembali);
     $fields = field_toko();
-    if ($id !== '') {
+    if (!$tambah) {
         $rec = cari_data('toko', $id);
         if (!$rec) pergi('Data tidak ditemukan.', $kembali);
         $rec = toko_lengkapi($rec);
@@ -50,7 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $galat = 'Sesi form kedaluwarsa. Muat ulang halaman lalu coba lagi.';
     } else {
         $in = ambil_input($fields, $galat);
-        $nilai = $in + $rec;
+        $nilai = $in + $nilai;
+        if ($galat === '' && $nama === 'toko') {
+            foreach (store_baca('toko') as $x) {
+                if ($x['kode'] === $in['kode'] && $x['id'] !== $rec['id']) { $galat = 'Kode toko ' . $in['kode'] . ' sudah dipakai toko lain.'; break; }
+            }
+        }
         if ($galat === '') {
             $lama = $rec;
             $rec = $in + $rec;
@@ -61,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 foreach ($in as $k => $v) {
                     if ((string)($lama[$k] ?? '') !== (string)$v) { $berubah = true; break; }
                 }
-                if (!$berubah) pergi('Tidak ada perubahan yang disimpan.', $kembali, 'ok');
+                if (!$berubah) pergi('Data tiket masih sama, tidak ada yang disimpan.', $kembali, 'info', 'Tidak ada perubahan');
 
                 // Nama pengubah dan penutup tiket terisi otomatis dari akun yang login.
                 if (in_array($status_baru, ['Resolved', 'Cancel'], true)) {
@@ -78,6 +86,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [$rec['lat'], $rec['lng']] = parse_koordinat($in['koordinat']);
                 unset($rec['koordinat']);
                 if ($rec['id'] === '') $rec['id'] = baru_id();
+                // Mulai down dicatat saat status berubah ke Down (untuk "lama down" di dashboard dan map).
+                if ($rec['status'] !== 'Down') unset($rec['down_sejak']);
+                elseif ($lama['status'] !== 'Down' || empty($rec['down_sejak'])) $rec['down_sejak'] = date('Y-m-d H:i:s');
             }
             if (simpan_data($nama, $rec)) {
                 if ($nama === 'tiket') {
@@ -90,44 +101,111 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $detail = $rec['no'];
                     }
                     catat_log($aksi_log, $detail . ', oleh ' . ($_SESSION['nama'] ?? ''));
-                } else {
-                    catat_log($tambah ? 'Tambah toko' : 'Ubah toko', $rec['kode'] . ' ' . $rec['nama']);
+                    if ($status_lama !== $status_baru) pergi('Tiket ' . $rec['no'] . ' sekarang ' . $status_baru . '.', $kembali, 'ok', 'Status diubah');
+                    pergi('Tiket ' . $rec['no'] . ' sudah diperbarui.', $kembali, 'ok', 'Data tersimpan');
                 }
-                pergi('Data tersimpan.', $kembali, 'ok');
+                catat_log($tambah ? 'Tambah toko' : 'Ubah toko', $rec['kode'] . ' ' . $rec['nama']);
+                pergi($tambah ? 'Toko ' . $rec['kode'] . ' ditambahkan.' : 'Toko ' . $rec['kode'] . ' sudah diperbarui.', $kembali, 'ok', 'Data tersimpan');
             }
             $galat = 'Gagal menulis ke folder data. Pastikan folder data bisa ditulis.';
         }
     }
 }
 
+/* ---------- tampilan ---------- */
+$deskripsi = $nama === 'tiket' ? 'Perbarui status dan detail tiket. Kolom Keterangan boleh kosong.' : 'Perbarui data master toko. Semua kolom wajib diisi.';
+// Menu samping dan tautan kembali mengikuti halaman asal.
+$halaman_aktif = strtok($kembali, '?');
+$slug_asal = basename($halaman_aktif, '.php');
+$judul_asal = $halaman_aktif === 'index.php' ? 'Dashboard' : ($pages[$slug_asal]['judul'] ?? ($halaman_aktif === 'log_aktivitas.php' ? 'Log Aktivitas' : 'halaman sebelumnya'));
+$kepala_atas = '<a class="tautan kembali" href="' . e($kembali) . '">' . ikon('kanan') . 'Kembali ke ' . e($judul_asal) . '</a>';
+$skrip = ['ubah.js'];
+
+$f = array_column($fields, null, 1);
+$bagian = $nama === 'tiket'
+    ? [['Lokasi toko', ['cabang', 'kode']], [$rec['jenis'] === 'CO' ? 'Detail change order' : 'Detail masalah', ['pic', 'kategori', 'status', 'keterangan']]]
+    : [['Data toko', ['kode', 'nama', 'cabang', 'koordinat']], ['Status link', ['status', 'latency']]];
+
+// Isi kartu info di samping form: [label, html].
+function info_dl(array $baris) {
+    $h = '<dl>';
+    foreach ($baris as [$dt, $dd]) $h .= '<dt>' . $dt . '</dt><dd>' . $dd . '</dd>';
+    return $h . '</dl>';
+}
+
 require __DIR__ . '/includes/layout_top.php';
-if ($galat) echo '<div class="pesan salah">' . e($galat) . '</div>';
-
-if ($nama === 'tiket') {
-    echo '<p class="ket">Dibuat oleh <b>' . e($rec['noc'] ?? ($rec['oleh'] ?? '-')) . '</b> pada ' . e($rec['tanggal']);
-    if (!empty($rec['diubah_oleh'])) {
-        echo '. Terakhir diubah oleh <b>' . e($rec['diubah_oleh']) . '</b> pada ' . e($rec['diubah_pada'] ?? '-');
-    }
-    if (!empty($rec['ditutup_oleh'])) echo '. Ditutup oleh <b>' . e($rec['ditutup_oleh']) . '</b>';
-    echo '.</p>';
-}
-
-echo '<form method="post" class="panel isian">' . csrf_field();
-if ($nama === 'tiket') {
-    echo '<label for="oleh_otomatis">Diubah oleh (otomatis)</label><input id="oleh_otomatis" type="text" value="' . e($_SESSION['nama'] ?? '') . '" disabled>';
-    echo '<small class="bantuan">Terisi sesuai akun yang sedang login.</small>';
-}
-foreach ($fields as $f) cetak_field($f, $nilai[$f[1]] ?? '');
-echo '<div class="baris-tombol"><button class="tombol" type="submit">Simpan</button>'
-   . '<a class="tombol abu" href="' . e($kembali) . '">Batal</a></div></form>';
-
-if ($nama === 'tiket') {
-    echo '<div class="panel"><div class="panel-kepala"><h2>Riwayat tiket</h2></div><div class="gulung"><table class="data">'
-       . '<thead><tr><th>Waktu</th><th>Oleh</th><th>Kegiatan</th></tr></thead><tbody>';
-    if (!$riwayat) echo '<tr><td colspan="3">Belum ada riwayat.</td></tr>';
-    foreach (array_reverse($riwayat) as $h) {
-        echo '<tr><td>' . e($h['waktu']) . '</td><td>' . e($h['oleh']) . '</td><td>' . e($h['aksi']) . '</td></tr>';
-    }
-    echo '</tbody></table></div></div>';
-}
+if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<span>' . e($galat) . '</span></div>';
+?>
+<div class="form-tata">
+  <div class="tumpuk">
+    <form class="panel form-isi muncul" method="post" novalidate id="u-form"<?= $nama === 'tiket' ? ' data-tiket="' . e($rec['no']) . '" data-status="' . e($rec['status']) . '"' : '' ?>>
+      <?= csrf_field() ?>
+      <?php foreach ($bagian as $i => [$judul_bagian, $isi]): ?>
+      <section>
+        <h2><span><?= $i + 1 ?></span><?= e($judul_bagian) ?></h2>
+        <div class="dua"><?php foreach ($isi as $k) cetak_field($f[$k], $nilai[$k] ?? ''); ?></div>
+      </section>
+      <?php endforeach; ?>
+      <div class="form-aksi">
+        <?php if (!$tambah && bisa_kelola()): ?>
+        <button class="tombol abu bahaya" type="button"<?= $nama === 'tiket'
+            ? hapus_attr('tiket', $rec['id'], 'Hapus tiket ' . $rec['jenis'] . '?', ringkas_tiket($rec))
+            : hapus_attr('toko', $rec['id'], 'Hapus data toko?', ringkas_toko($rec)) ?> data-kembali="<?= e($kembali) ?>"><?= ikon('trash') ?>Hapus</button>
+        <?php endif; ?>
+        <a class="tombol abu" href="<?= e($kembali) ?>">Batal</a>
+        <button class="tombol" type="submit"><?= ikon('resolved') ?>Simpan</button>
+      </div>
+    </form>
+    <?php if ($nama === 'tiket'): $riwayat = $rec['riwayat'] ?? []; ?>
+    <div class="panel muncul">
+      <div class="panel-kepala"><div class="panel-judul"><?= ikon('clock') ?><h2>Riwayat tiket</h2><span class="jumlah"><?= count($riwayat) ?> catatan</span></div></div>
+      <div class="gulung"><table class="data"><thead><tr><th>Waktu</th><th>Oleh</th><th>Kegiatan</th></tr></thead><tbody>
+        <?php foreach (array_reverse($riwayat) as $x): ?>
+        <tr><td class="mono"><?= e(tgl_id($x['waktu'])) ?></td><td><?= e($x['oleh']) ?></td><td><?= e(str_replace(' -> ', ' → ', $x['aksi'])) ?></td></tr>
+        <?php endforeach; ?>
+        <?= $riwayat ? '' : baris_kosong(3, 'Perubahan tiket akan tercatat di sini.') ?>
+      </tbody></table></div>
+    </div>
+    <?php endif; ?>
+  </div>
+  <aside class="panel form-info muncul" style="--i:1">
+    <?php if ($nama === 'tiket'):
+        $riw = $rec['riwayat'] ?? [];
+        $akhir = end($riw);
+        $info = [['Status', pill($rec['status'])], ['Kategori', kat_html($rec['kategori'])], ['Cabang', cabang_html($rec['cabang'])],
+                 ['Regional', REGIONAL[region_cabang($rec['cabang'])] ?? '-'], ['Kode toko', kode($rec['kode'])], ['PIC', e($rec['pic'])],
+                 ['Dibuat oleh', e($rec['noc'] ?? ($rec['oleh'] ?? '-'))], ['Dibuka', e(tgl_id($riw[0]['waktu'] ?? $rec['tanggal'], isset($riw[0])))],
+                 ['Durasi', umur_html($rec)], ['Terakhir diubah', count($riw) > 1 ? e(nama_depan($akhir['oleh']) . ', ' . tgl_id($akhir['waktu'])) : 'Belum pernah']];
+        if (!berjalan($rec)) {
+            $info[] = ['Ditutup oleh', e($rec['ditutup_oleh'] ?: '-')];
+            $info[] = ['Tanggal selesai', e(tgl_id($rec['selesai'], false))];
+        }
+        $info[] = ['Diubah oleh', orang($nama_pengguna, $foto)]; ?>
+    <span class="info-label">Tiket <?= $rec['jenis'] ?></span>
+    <b class="no-tiket"><?= e($rec['no']) ?></b>
+    <?= info_dl($info) ?>
+    <p class="bantuan">Nama pengubah dan penutup tiket terisi otomatis dari akun yang login.</p>
+    <div class="u-aksi"><button class="tombol abu kecil" type="button" data-salin="<?= e($rec['no']) ?>"><?= ikon('copy') ?>Salin ringkasan</button></div>
+    <?php elseif ($tambah): ?>
+    <span class="info-label">Toko baru</span>
+    <b class="no-tiket">&ndash;</b>
+    <p class="bantuan">Regional terisi otomatis dari cabang yang dipilih. Koordinat dipakai untuk titik toko di map.</p>
+    <?php else:
+        $down = $rec['status'] === 'Down';
+        $m = toko_down_menit($rec);
+        $ms = (int)$rec['latency'];
+        $jalan = count(array_filter(store_baca('tiket'), function ($x) use ($rec) { return berjalan($x) && $x['cabang'] === ($rec['cabang'] ?? ''); }));
+        $peta = 'map_vsat_toko_ipc.php?kode=' . urlencode($rec['kode']); ?>
+    <span class="info-label">Toko VSAT</span>
+    <b class="no-tiket"><?= e($rec['kode']) ?></b>
+    <?= info_dl([['Nama', e($rec['nama'])], ['Cabang', e(cabang_label($rec['cabang'] ?? ''))], ['Regional', REGIONAL[toko_regional_dari($rec)] ?? '-'],
+                 ['Status link', pill($rec['status'])], ['Lama down', $down && $m !== null ? lama_teks($m) : '&ndash;'],
+                 ['Latency', $down ? '&ndash;' : '<span' . ($ms > 800 ? ' class="lat-tinggi"' : '') . '>' . $ms . ' ms</span>'],
+                 ['Koordinat', '<a class="koor" href="' . e($peta) . '">' . e($rec['lat'] . ', ' . $rec['lng']) . '</a>'], ['Tiket berjalan di cabang', angka($jalan)]]) ?>
+    <div class="u-aksi"><a class="tombol abu kecil" href="<?= e($peta) ?>"><?= ikon('pin') ?>Lihat di map</a></div>
+    <?php endif; ?>
+  </aside>
+</div>
+<?php
+if ($nama === 'tiket') data_json('data-tiket', [tiket_json($rec)]);
 require __DIR__ . '/includes/layout_bottom.php';

@@ -100,9 +100,6 @@ function daftar_tiket($kode, array $status, $n = 8, $kat = null) {
     return $hasil;
 }
 
-function kolom_tiket($awalan) { return ['No. ' . $awalan, 'Cabang', 'Kode Toko', 'PIC', 'Kategori', 'Status', 'Durasi']; }
-$kolom_toko = ['Kode', 'Nama Toko', 'Cabang', 'Status Link', 'Latency', 'Koordinat'];
-
 $status_ccr = ['Open', 'Inprogress', 'Resolved'];
 $status_co  = ['Open', 'Inprogress', 'Waiting Approval', 'Resolved'];
 
@@ -135,26 +132,66 @@ function field_toko() {
 }
 
 $pages = [
-    'open_new_ccr' => ['judul' => 'Input CCR Baru', 'tipe' => 'form', 'jenis' => 'CCR', 'sesudah' => 'problem_vsat_open.php',
+    'open_new_ccr' => ['judul' => 'Input CCR Baru', 'deskripsi' => 'Catat masalah VSAT baru. Nomor tiket dibuat otomatis saat disimpan.', 'tipe' => 'form', 'jenis' => 'CCR', 'sesudah' => 'problem_vsat_open.php',
                        'field' => field_tiket('CCR'), 'tombol' => 'Simpan CCR'],
-    'open_new_co'  => ['judul' => 'Input CO Baru', 'tipe' => 'form', 'jenis' => 'CO', 'sesudah' => 'monitor_co.php',
+    'open_new_co'  => ['judul' => 'Input CO Baru', 'deskripsi' => 'Catat change order baru. Nomor tiket dibuat otomatis saat disimpan.', 'tipe' => 'form', 'jenis' => 'CO', 'sesudah' => 'monitor_co.php',
                        'field' => field_tiket('CO'), 'tombol' => 'Simpan CO'],
 
-    'problem_vsat_open'  => ['judul' => 'Problem VSAT Open', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => ['Open', 'Inprogress'], 'kolom' => kolom_tiket('CCR')],
-    'problem_vsat_close' => ['judul' => 'Problem VSAT Close', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => ['Resolved'], 'kolom' => kolom_tiket('CCR')],
-    'report_remote'      => ['judul' => 'Report Remote', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => $status_ccr, 'kolom' => kolom_tiket('CCR')],
-    'mon_ccr_xpoll'      => ['judul' => 'Monitoring CCR Xpoll', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => $status_ccr, 'kolom' => kolom_tiket('CCR')],
+    'problem_vsat_open'  => ['judul' => 'Problem VSAT Open', 'deskripsi' => 'Tiket CCR yang masih Open dan Inprogress.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => ['Open', 'Inprogress']],
+    'problem_vsat_close' => ['judul' => 'Problem VSAT Close', 'deskripsi' => 'Tiket CCR yang sudah Resolved.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => ['Resolved']],
+    'report_remote'      => ['judul' => 'Report Remote', 'deskripsi' => 'Seluruh tiket CCR beserta status dan durasinya.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => $status_ccr],
+    'mon_ccr_xpoll'      => ['judul' => 'Monitoring CCR Xpoll', 'deskripsi' => 'Pemantauan tiket CCR lintas status.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => $status_ccr],
 
-    'list_co'        => ['judul' => 'List CO', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'input' => 'open_new_co.php', 'stat' => $status_co, 'kolom' => kolom_tiket('CO')],
-    'co_vsat_cancel' => ['judul' => 'CO VSAT Cancel', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'stat' => ['Cancel'], 'kolom' => kolom_tiket('CO')],
-    'co_vsat_closed' => ['judul' => 'CO VSAT Closed', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'stat' => ['Resolved'], 'kolom' => kolom_tiket('CO')],
-    'monitor_co'     => ['judul' => 'Monitoring Web CO VSAT IPC', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'input' => 'open_new_co.php', 'stat' => $status_co, 'kolom' => kolom_tiket('CO')],
+    'list_co'        => ['judul' => 'List CO', 'deskripsi' => 'Seluruh tiket CO beserta status dan durasinya.', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'input' => 'open_new_co.php', 'stat' => $status_co],
+    'co_vsat_cancel' => ['judul' => 'CO VSAT Cancel', 'deskripsi' => 'Tiket CO yang dibatalkan.', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'stat' => ['Cancel']],
+    'co_vsat_closed' => ['judul' => 'CO VSAT Closed', 'deskripsi' => 'Tiket CO yang sudah selesai.', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'stat' => ['Resolved']],
+    'monitor_co'     => ['judul' => 'Monitoring Web CO VSAT IPC', 'deskripsi' => 'Pemantauan tiket CO lintas status.', 'tipe' => 'tiket', 'jenis' => 'CO', 'awalan' => 'CO', 'input' => 'open_new_co.php', 'stat' => $status_co],
 
     // reg 0 = semua regional
-    'map_vsat_toko_ipc' => ['judul' => 'Map VSAT Toko IPC', 'tipe' => 'peta', 'reg' => 0, 'kolom' => $kolom_toko],
+    'map_vsat_toko_ipc' => ['judul' => 'Map VSAT Toko IPC', 'deskripsi' => 'Sebaran lokasi dan status link toko seluruh IPC.', 'tipe' => 'peta', 'reg' => 0],
+    'db_map_vsat_ipc'   => ['judul' => 'DB Map VSAT IPC', 'deskripsi' => 'Data master toko dan VSAT seluruh regional.', 'tipe' => 'tabel_db', 'reg' => 0],
 ];
 $romawi = [1 => 'I', 2 => 'II', 3 => 'III', 4 => 'IV'];
 foreach ($romawi as $n => $r) {
-    $pages["vsat_regional_$n"]    = ['judul' => "VSAT Regional $r",    'tipe' => 'peta',     'reg' => $n, 'kolom' => $kolom_toko];
-    $pages["db_vsat_regional_$n"] = ['judul' => "DB VSAT Regional $r", 'tipe' => 'tabel_db', 'reg' => $n, 'kolom' => $kolom_toko];
+    $pages["vsat_regional_$n"]    = ['judul' => "VSAT Regional $r", 'deskripsi' => "Sebaran lokasi dan status link toko di Regional $r.", 'tipe' => 'peta', 'reg' => $n];
+    $pages["db_vsat_regional_$n"] = ['judul' => "DB VSAT Regional $r", 'deskripsi' => "Data master toko dan VSAT di Regional $r.", 'tipe' => 'tabel_db', 'reg' => $n];
 }
+
+// Ikon dan keterangan tiap halaman menu (kartu ringkasan menu dan palet pencarian). Tanpa entri: ikon grupnya.
+const MENU_INFO = [
+    'open_new_ccr.php'       => ['plus', 'Catat tiket CCR baru'],
+    'open_new_co.php'        => ['plus', 'Catat change order baru'],
+    'problem_vsat_open.php'  => ['alert', 'Tiket yang masih berjalan'],
+    'problem_vsat_close.php' => ['resolved', 'Tiket yang sudah selesai'],
+    'report_remote.php'      => ['table', 'Laporan seluruh tiket CCR'],
+    'list_co.php'            => ['table', 'Seluruh tiket CO'],
+    'co_vsat_cancel.php'     => ['cancel', 'Tiket CO yang dibatalkan'],
+    'co_vsat_closed.php'     => ['resolved', 'Tiket CO yang sudah selesai'],
+    'mon_ccr_xpoll.php'      => ['refresh', 'Pantauan tiket CCR'],
+    'monitor_co.php'         => ['monitor', 'Pantauan tiket CO'],
+    'map_vsat_toko_ipc.php'  => ['pin', 'Peta sebaran seluruh toko'],
+    'vsat_regional_1.php'    => ['pin', 'Peta sebaran Regional I'],
+    'vsat_regional_2.php'    => ['pin', 'Peta sebaran Regional II'],
+    'vsat_regional_3.php'    => ['pin', 'Peta sebaran Regional III'],
+    'vsat_regional_4.php'    => ['pin', 'Peta sebaran Regional IV'],
+    'db_map_vsat_ipc.php'    => ['db', 'Data master seluruh toko'],
+    'db_vsat_regional_1.php' => ['db', 'Data master Regional I'],
+    'db_vsat_regional_2.php' => ['db', 'Data master Regional II'],
+    'db_vsat_regional_3.php' => ['db', 'Data master Regional III'],
+    'db_vsat_regional_4.php' => ['db', 'Data master Regional IV'],
+    'log_aktivitas.php'      => ['clock', 'Riwayat aktivitas pengguna'],
+    'tes_db.php'             => ['db', 'Pemeriksaan koneksi database'],
+];
+const IKON_GRUP = [
+    'Web CCR' => 'ticket', 'Web CO' => 'clipboard', 'Monitor CCR-CO' => 'monitor',
+    'Map VSAT Toko IPC' => 'pin', 'DB Map VSAT IPC' => 'db', 'Admin' => 'shield',
+];
+const REGIONAL = [1 => 'Regional I', 2 => 'Regional II', 3 => 'Regional III', 4 => 'Regional IV'];
+
+// Pesan di kartu sapaan dashboard, berganti tiap hari. Daftar ini bebas diubah atau ditambah.
+const PESAN_HARIAN = [
+    'Semangat berkarya hari ini. Satu tugas selesai, satu langkah lebih dekat ke target.',
+    'Terima kasih atas kontribusi dan kerja sama tim yang solid hari ini.',
+    'Cek tiket yang masih open sebelum pergantian shift.',
+    'Link down? Pastikan setiap tiket sudah ada PIC yang menangani.',
+];

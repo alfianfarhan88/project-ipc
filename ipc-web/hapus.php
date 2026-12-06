@@ -17,7 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $rec = cari_data($nama, $id);
         hapus_data($nama, $id);
         catat_log('Hapus ' . $nama, $rec ? ($rec['no'] ?? $rec['kode'] ?? $id) : $id);
-        flash('Data dihapus.');
+        $label = !$rec ? 'Data' : ($nama === 'toko' ? 'Toko ' . $rec['kode'] : 'Tiket ' . $rec['no']);
+        flash($label . ' sudah dihapus.', 'ok', 'Data dihapus');
     }
 }
 header('Location: ' . $kembali);
