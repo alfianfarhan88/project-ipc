@@ -175,7 +175,7 @@ if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<sp
         $noc = e($rec['noc'] ?? ($rec['oleh'] ?? '-'));
         $info = $ccr
             ? [['Status', pill($rec['status'])], ['Toko', kode($rec['kode']) . ' ' . e($rec['nama_toko'])], ['Cabang', cabang_html($rec['cabang'])], $regional,
-               ['Problem', '<b>' . e($rec['problem']) . '</b>'], ['No. CO', atau_strip($rec['no_co'], 'mono')], ['NOC', $noc], ['Dibuka', e(tiket_dibuka($rec))]]
+               ['Problem', '<b>' . e($rec['problem']) . '</b>'], ['No. CO', atau_strip($rec['no_co'], 'mono')], ['Escalation', atau_strip($rec['escalation'] ?? '')], ['NOC', $noc], ['Dibuka', e(tiket_dibuka($rec))]]
             : [['Status', pill($rec['status'])], ['Kategori', kat_html($rec['kategori'])], ['Cabang', cabang_html($rec['cabang'])], $regional,
                ['Kode toko', kode($rec['kode'])], ['PIC', e($rec['pic'])], ['Dibuat oleh', $noc], ['Dibuka', e(tgl_id($riw[0]['waktu'] ?? $rec['tanggal'], isset($riw[0])))]];
         $info[] = ['Durasi', umur_html($rec)];

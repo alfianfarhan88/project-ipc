@@ -171,8 +171,8 @@ function baris_tiket(array $r, $aksi = false) {
     $h = '<tr data-no="' . e($r['no']) . '" class="s-' . kelas_status($r['status']) . '"><td><button class="tautan-no" type="button">' . e($r['no']) . '</button>';
     if ($r['jenis'] === 'CCR') {
         $h .= ($r['no_co'] !== '' ? '<br><small class="redup mono">CO ' . e($r['no_co']) . '</small>' : '') . '</td>'
-            . '<td class="mono">' . e(tiket_dibuka($r, false)) . '</td><td>' . kode($r['kode']) . ' ' . e($r['nama_toko']) . '</td><td>' . cabang_html($r['cabang']) . '</td>'
-            . '<td>' . atau_strip($r['snmp'], 'mono') . '</td><td>' . atau_strip($r['ip_lan'], 'mono') . '</td><td><b>' . e($r['problem']) . '</b></td><td>' . pill($r['status']) . '</td>';
+            . '<td class="mono">' . e(tiket_dibuka($r, false)) . '</td><td class="lipat">' . kode($r['kode']) . ' ' . e($r['nama_toko']) . '</td><td>' . cabang_html($r['cabang']) . '</td>'
+            . '<td>' . atau_strip($r['snmp'], 'mono') . '</td><td>' . atau_strip($r['ip_lan'], 'mono') . '</td><td class="lipat"><b>' . e($r['problem']) . '</b></td><td>' . pill($r['status']) . '</td>';
     } else {
         $h .= '</td><td>' . cabang_html($r['cabang']) . '</td><td>' . kode($r['kode']) . '</td><td>' . e($r['pic']) . '</td><td>' . kat_html($r['kategori']) . '</td>'
             . '<td>' . pill($r['status']) . '</td><td>' . orang($r['noc'] ?? ($r['oleh'] ?? '-')) . '</td><td>' . umur_html($r) . '</td>';
@@ -224,7 +224,7 @@ function tiket_json(array $r) {
         'kat' => $r['kategori'] ?? '', 'masalah' => tiket_masalah($r), 'noc' => $r['noc'] ?? ($r['oleh'] ?? '-'), 'dibuka' => tiket_dibuka($r),
         // Khusus CCR (kosong untuk CO).
         'toko' => $r['nama_toko'] ?? '', 'snmp' => $r['snmp'] ?? '', 'ip' => $r['ip_lan'] ?? '', 'co' => $r['no_co'] ?? '',
-        'acl_no' => $r['no_acl'] ?? '', 'edp' => $r['edp'] ?? '', 'telp' => $r['telepon'] ?? '',
+        'acl_no' => $r['no_acl'] ?? '', 'edp' => $r['edp'] ?? '', 'telp' => $r['telepon'] ?? '', 'esk' => $r['escalation'] ?? '',
         'hari' => umur_hari($r), 'umur' => kelas_umur($r), 'ket' => $r['keterangan'] ?? '',
         'riwayat' => array_map(function ($h) {
             return ['w' => tgl_id($h['waktu']), 'o' => $h['oleh'], 'a' => str_replace(' -> ', ' → ', $h['aksi'])];
@@ -286,7 +286,8 @@ function cetak_field($f, $nilai = '', $contoh = '') {
     $contoh = $contoh !== '' ? $contoh : ($f['contoh'] ?? '');
     $ph = $contoh !== '' ? ' placeholder="' . e($contoh) . '"' : '';
     $wajib = empty($f['opsional']) ? ' required' : '';
-    echo '<div class="field' . (in_array($jenis, ['textarea', 'koordinat'], true) || !empty($f['penuh']) ? ' full' : '') . '"><label for="' . $nama . '">' . e($label) . '</label>';
+    echo '<div class="field' . (in_array($jenis, ['textarea', 'koordinat'], true) || !empty($f['penuh']) ? ' full' : '') . (!empty($f['kapital']) ? ' kapital' : '')
+       . '"><label for="' . $nama . '">' . e($label) . '</label>';
     if ($jenis === 'select') {
         echo '<select id="' . $nama . '" name="' . $nama . '"' . $wajib . '><option value="">Pilih...</option>';
         $bertanda = opsi_bertanda($f[3]);
@@ -343,6 +344,7 @@ function ambil_input(array $fields, &$galat) {
     foreach ($fields as $f) {
         $v = trim((string)($_POST[$f[1]] ?? ''));
         $v = mb_substr($v, 0, $f[2] === 'textarea' ? 1000 : 100);
+        if (!empty($f['kapital'])) $v = mb_strtoupper($v);
         if ($v === '') {
             if ($f[2] !== 'textarea' && empty($f['opsional'])) $galat = 'Kolom "' . $f[0] . '" wajib diisi.';
         } elseif (in_array($f[2], ['select', 'pilihan'], true) && !in_array($v, opsi_nilai($f[3]), true)) {

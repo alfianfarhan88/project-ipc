@@ -92,7 +92,7 @@ require __DIR__ . '/includes/layout_top.php';
       </div>
       <ul class="legenda">
         <?php foreach ($tujuan as $s => $url): ?>
-        <li<?= $s === 'Cancel' ? ' class="pisah"' : '' ?>><a class="s-<?= kelas_status($s) ?>" href="<?= e($url) ?>"><?= $s ?><b><?= angka($n[$j][$s] ?? 0) ?></b><?= ikon('kanan') ?></a></li>
+        <li<?= $s === 'Cancel' ? ' class="pisah"' : '' ?>><a class="s-<?= kelas_status($s) ?>" href="<?= e($url) ?>"><span><?= $s ?></span><b><?= angka($n[$j][$s] ?? 0) ?></b><?= ikon('kanan') ?></a></li>
         <?php endforeach; ?>
       </ul>
     </div>

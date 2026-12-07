@@ -5,8 +5,6 @@
         "no": "26IPC31100001",
         "cabang": "G105",
         "kode": "Q8ZD",
-        "pic": "Budi Hartono",
-        "kategori": "VSAT Down",
         "status": "Open",
         "tanggal": "2026-10-31",
         "selesai": "",
@@ -22,7 +20,17 @@
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Tiket dibuat"
             }
-        ]
+        ],
+        "problem": "VSAT DOWN",
+        "nama_acl": "Budi Hartono",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-10",
@@ -30,9 +38,7 @@
         "no": "26IPC03110002",
         "cabang": "G080",
         "kode": "K4M2",
-        "pic": "Rina Wijaya",
-        "kategori": "VSAT Bad Performance",
-        "status": "Resolved",
+        "status": "Close",
         "tanggal": "2026-11-03",
         "selesai": "2026-11-07",
         "keterangan": "",
@@ -52,7 +58,17 @@
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Status: Open -> Resolved"
             }
-        ]
+        ],
+        "problem": "VSAT BAD PERFORMANCE",
+        "nama_acl": "Rina Wijaya",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-9",
@@ -60,9 +76,7 @@
         "no": "26IPC06110003",
         "cabang": "G049",
         "kode": "W2VE",
-        "pic": "Andi Saputra",
-        "kategori": "VSAT Down",
-        "status": "Inprogress",
+        "status": "Open",
         "tanggal": "2026-11-06",
         "selesai": "",
         "keterangan": "",
@@ -77,7 +91,17 @@
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Tiket dibuat"
             }
-        ]
+        ],
+        "problem": "VSAT DOWN",
+        "nama_acl": "Andi Saputra",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-8",
@@ -85,8 +109,6 @@
         "no": "26IPC09110004",
         "cabang": "G027",
         "kode": "P3XN",
-        "pic": "Dimas Pratama",
-        "kategori": "VSAT Bad Performance",
         "status": "Open",
         "tanggal": "2026-11-09",
         "selesai": "",
@@ -102,7 +124,17 @@
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Tiket dibuat"
             }
-        ]
+        ],
+        "problem": "VSAT BAD PERFORMANCE",
+        "nama_acl": "Dimas Pratama",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-7",
@@ -110,9 +142,7 @@
         "no": "26IPC12110005",
         "cabang": "G009",
         "kode": "T1A9",
-        "pic": "Sari Lestari",
-        "kategori": "VSAT Down",
-        "status": "Resolved",
+        "status": "Close",
         "tanggal": "2026-11-12",
         "selesai": "2026-11-17",
         "keterangan": "",
@@ -132,7 +162,17 @@
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Status: Open -> Resolved"
             }
-        ]
+        ],
+        "problem": "VSAT DOWN",
+        "nama_acl": "Sari Lestari",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-6",
@@ -140,9 +180,7 @@
         "no": "26IPC15110006",
         "cabang": "G001",
         "kode": "H5LC",
-        "pic": "Budi Hartono",
-        "kategori": "VSAT Bad Performance",
-        "status": "Inprogress",
+        "status": "Open",
         "tanggal": "2026-11-15",
         "selesai": "",
         "keterangan": "",
@@ -157,7 +195,17 @@
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Tiket dibuat"
             }
-        ]
+        ],
+        "problem": "VSAT BAD PERFORMANCE",
+        "nama_acl": "Budi Hartono",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-5",
@@ -165,8 +213,6 @@
         "no": "26IPC18110007",
         "cabang": "G295",
         "kode": "B7RW",
-        "pic": "Rina Wijaya",
-        "kategori": "VSAT Down",
         "status": "Open",
         "tanggal": "2026-11-18",
         "selesai": "",
@@ -182,7 +228,17 @@
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Tiket dibuat"
             }
-        ]
+        ],
+        "problem": "VSAT DOWN",
+        "nama_acl": "Rina Wijaya",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-C-4",
@@ -190,9 +246,7 @@
         "no": "26IPC21110008",
         "cabang": "G157",
         "kode": "N6YT",
-        "pic": "Andi Saputra",
-        "kategori": "VSAT Bad Performance",
-        "status": "Resolved",
+        "status": "Close",
         "tanggal": "2026-11-21",
         "selesai": "2026-11-23",
         "keterangan": "",
@@ -212,25 +266,43 @@
                 "oleh": "Amar Habib Ramadhani",
                 "aksi": "Status: Open -> Resolved"
             }
-        ]
+        ],
+        "problem": "VSAT BAD PERFORMANCE",
+        "nama_acl": "Andi Saputra",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
-        "cabang": "G113",
         "kode": "K4M2",
-        "pic": "Sari Lestari",
-        "kategori": "VSAT Bad Performance",
-        "status": "Waiting Approval",
+        "nama_toko": "randu belatung",
+        "cabang": "G113",
+        "snmp": "",
+        "ip_lan": "",
+        "problem": "VSAT BAD PERFORMANCE",
+        "no_co": "",
+        "tanggal": "2026-11-27",
+        "jam": "08:00",
+        "status": "Close",
         "keterangan": "",
+        "edp": "",
+        "telepon": "",
+        "nama_acl": "Sari Lestari",
+        "no_acl": "",
         "id": "seed-C-2",
         "jenis": "CCR",
         "no": "26IPC27110010",
-        "tanggal": "2026-11-27",
-        "selesai": "",
+        "selesai": "2026-12-07",
         "oleh": "sistem",
         "noc": "Amar Habib Ramadhani",
-        "ditutup_oleh": "",
+        "ditutup_oleh": "Noval Misbakhus Sururi",
         "diubah_oleh": "Noval Misbakhus Sururi",
-        "diubah_pada": "2026-12-06 16:55:47",
+        "diubah_pada": "2026-12-07 18:15:44",
         "riwayat": [
             {
                 "waktu": "2026-11-27 08:00:00",
@@ -241,6 +313,16 @@
                 "waktu": "2026-12-06 16:55:47",
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Status: Open -> Waiting Approval"
+            },
+            {
+                "waktu": "2026-12-07 18:15:29",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Data diubah: Nama toko"
+            },
+            {
+                "waktu": "2026-12-07 18:15:44",
+                "oleh": "Noval Misbakhus Sururi",
+                "aksi": "Status: Open -> Close"
             }
         ]
     },
@@ -250,9 +332,7 @@
         "no": "26IPC30110011",
         "cabang": "G107",
         "kode": "W2VE",
-        "pic": "Budi Hartono",
-        "kategori": "VSAT Down",
-        "status": "Resolved",
+        "status": "Close",
         "tanggal": "2026-11-30",
         "selesai": "2026-12-03",
         "keterangan": "",
@@ -272,14 +352,22 @@
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Status: Open -> Resolved"
             }
-        ]
+        ],
+        "problem": "VSAT DOWN",
+        "nama_acl": "Budi Hartono",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "cabang": "G033",
         "kode": "P3XN",
-        "pic": "Rina Wijaya",
-        "kategori": "VSAT Bad Performance",
-        "status": "Resolved",
+        "status": "Close",
         "keterangan": "",
         "id": "seed-C-0",
         "jenis": "CCR",
@@ -307,7 +395,17 @@
                 "oleh": "Noval Misbakhus Sururi",
                 "aksi": "Status: Open -> Resolved"
             }
-        ]
+        ],
+        "problem": "VSAT BAD PERFORMANCE",
+        "nama_acl": "Rina Wijaya",
+        "jam": "08:00",
+        "nama_toko": "",
+        "snmp": "",
+        "ip_lan": "",
+        "no_co": "",
+        "edp": "",
+        "telepon": "",
+        "no_acl": ""
     },
     {
         "id": "seed-L-14",

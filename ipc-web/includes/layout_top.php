@@ -23,8 +23,6 @@ function lencana($file) {
     return '<span class="lencana' . ($waspada ? ' waspada' : '') . '" id="l-' . basename($file, '.php') . '" data-segar title="' . angka($n) . ($p['tipe'] === 'peta' ? ' toko down' : ' tiket') . '">'
          . ($n > 999 ? '999+' : $n) . '</span>';
 }
-$ada_grup_aktif = false;
-foreach ($menu_samping as $item_menu) { if (isset($item_menu[$halaman_aktif])) $ada_grup_aktif = true; }
 ?><!DOCTYPE html>
 <html lang="id">
 <head>
@@ -46,12 +44,11 @@ foreach ($menu_samping as $item_menu) { if (isset($item_menu[$halaman_aktif])) $
   <nav class="nav" aria-label="Navigasi utama">
     <span class="nav-label">Menu utama</span>
     <a<?= $halaman_aktif === 'index.php' ? ' class="aktif" aria-current="page"' : '' ?> href="index.php"><?= ikon('grid') ?>Dashboard</a>
-    <?php foreach ($menu_samping as $grup_menu => $item_menu):
-        $buka = isset($item_menu[$halaman_aktif]) || (!$ada_grup_aktif && $grup_menu === 'Web CCR'); ?>
+    <?php foreach ($menu_samping as $grup_menu => $item_menu): // grup hanya terbuka bila halaman aktif ada di dalamnya ?>
     <?php if ($grup_menu === 'Admin'): ?><span class="nav-label">Admin</span><?php endif; ?>
-    <details<?= $buka ? ' open' : '' ?>><summary><?= ikon(IKON_GRUP[$grup_menu] ?? 'grid') ?><?= e($grup_menu) ?><svg class="ikon chev" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="submenu">
+    <details<?= isset($item_menu[$halaman_aktif]) ? ' open' : '' ?>><summary><?= ikon(IKON_GRUP[$grup_menu] ?? 'grid') ?><?= e($grup_menu) ?><svg class="ikon chev" aria-hidden="true"><use href="#chevron"/></svg></summary><div class="submenu">
       <?php foreach ($item_menu as $file_menu => $nama_menu): ?>
-      <a<?= $file_menu === $halaman_aktif ? ' class="aktif" aria-current="page"' : '' ?> href="<?= $file_menu ?>"><?= e($nama_menu) ?><?= lencana($file_menu) ?></a>
+      <a<?= $file_menu === $halaman_aktif ? ' class="aktif" aria-current="page"' : '' ?> href="<?= $file_menu ?>"><span><?= e($nama_menu) ?></span><?= lencana($file_menu) ?></a>
       <?php endforeach; ?>
     </div></details>
     <?php endforeach; ?>

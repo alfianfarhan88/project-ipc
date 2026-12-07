@@ -23,14 +23,14 @@ if ($s === 'log_aktivitas') {
     $ekor = ['Ditutup Oleh', 'Terakhir Diubah Oleh', 'Terakhir Diubah', 'Keterangan', 'Riwayat'];
     $kolom = $p['jenis'] === 'CCR'
         ? array_merge(['No. CCR', 'Tanggal Open', 'Jam Open', 'Kode Toko', 'Nama Toko', 'Cabang', 'SNMP', 'IP LAN', 'Problem', 'No. CO', 'Status',
-                       'Nama EDP', 'Telepon EDP', 'Nama ACL', 'No. ACL', 'NOC', 'Tanggal Selesai', 'Durasi'], $ekor)
+                       'Nama EDP', 'Telepon EDP', 'Nama ACL', 'No. ACL', 'Escalation', 'NOC', 'Tanggal Selesai', 'Durasi'], $ekor)
         : array_merge(['No. ' . $p['awalan'], 'Cabang', 'Kode Toko', 'PIC', 'Kategori', 'Status', 'NOC (Pembuat)', 'Tanggal Open', 'Tanggal Selesai', 'Durasi'], $ekor);
     $baris = array_map(function ($r) {
         $ekor = [$r['ditutup_oleh'] ?? '', $r['diubah_oleh'] ?? '', $r['diubah_pada'] ?? '', $r['keterangan'] ?? '', riwayat_teks($r)];
         $noc = $r['noc'] ?? ($r['oleh'] ?? '');
         return array_merge($r['jenis'] === 'CCR'
             ? [$r['no'], $r['tanggal'], $r['jam'], $r['kode'], $r['nama_toko'], cabang_label($r['cabang']), $r['snmp'], $r['ip_lan'], $r['problem'], $r['no_co'],
-               $r['status'], $r['edp'], $r['telepon'], $r['nama_acl'], $r['no_acl'], $noc, $r['selesai'], durasi($r)]
+               $r['status'], $r['edp'], $r['telepon'], $r['nama_acl'], $r['no_acl'], $r['escalation'] ?? '', $noc, $r['selesai'], durasi($r)]
             : [$r['no'], cabang_label($r['cabang']), $r['kode'], $r['pic'], $r['kategori'], $r['status'], $noc, $r['tanggal'], $r['selesai'], durasi($r)], $ekor);
     }, tiket_filter($p['jenis'], $p['stat']));
 

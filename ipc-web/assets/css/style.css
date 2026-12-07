@@ -61,7 +61,8 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 .nav details[open] .chev{transform:rotate(180deg)}
 .submenu{margin:2px 0 6px 19px;padding-left:12px;border-left:1px solid var(--side-2)}
 .submenu a{min-height:34px}
-.lencana{margin-left:auto;min-width:22px;padding:0 7px;border-radius:99px;background:rgb(255 255 255/.08);color:#cbd5e1;font-size:11.5px;font-weight:700;line-height:20px;text-align:center}
+.submenu a>span:not(.lencana){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* menu tetap satu baris walau lencana 999+ */
+.lencana{flex-shrink:0;margin-left:auto;min-width:22px;padding:0 7px;border-radius:99px;background:rgb(255 255 255/.08);color:#cbd5e1;font-size:11.5px;font-weight:700;line-height:20px;text-align:center}
 .lencana.waspada{background:rgb(255 90 79/.18);color:#ffb4ae}
 .pengguna{display:flex;align-items:center;gap:10px;margin:12px;padding:10px;border-radius:var(--r);background:var(--side-2)}
 .avatar{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;overflow:hidden;border-radius:50%;background:#2a3a5c;color:#fff;font-weight:700;font-size:13px}
@@ -73,8 +74,8 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 
 .utama{margin-left:var(--samping);min-height:100vh;display:flex;flex-direction:column}
 .atas{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:64px;padding:0 clamp(16px,1.8vw,28px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.remah{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}
-.remah b{color:var(--ink);font-weight:600}
+.remah{display:flex;align-items:center;gap:8px;min-width:0;color:var(--muted);font-size:13px;white-space:nowrap}
+.remah b{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:600}
 .cari-global{min-width:0;display:flex;align-items:center;gap:8px;flex:1;max-width:400px;height:36px;margin:0 auto;padding:0 8px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);font-size:13px;cursor:pointer;transition:border-color .15s}
 .cari-global:hover{border-color:var(--border-2)}
 .cari-global svg{width:16px;height:16px}
@@ -142,7 +143,7 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 .grid-ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:16px;margin-bottom:16px}
 /* kartu CCR & CO berbagi baris grid (subgrid): judul, donat, dan legenda selalu sejajar walau panjang teks dan jumlah status berbeda */
 .grid-ringkas>.panel{grid-row:span 3}
-.grid-ringkas>.kartu{display:grid;grid-template-rows:subgrid;row-gap:0}
+.grid-ringkas>.kartu{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
 .kartu{display:flex;flex-direction:column;padding:22px 24px}
 .kartu-kepala{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
 .kartu-ikon{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:12px;background:var(--wash);color:var(--w)}
@@ -162,8 +163,9 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 .legenda a{display:flex;align-items:center;gap:10px;margin:0 -10px;padding:7px 10px;border-radius:8px;color:var(--ink-2);transition:background .15s}
 .legenda a:hover{background:var(--soft)}
 .legenda a::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--w)}
-.legenda b{margin-left:auto;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
-.legenda svg{width:14px;height:14px;color:var(--muted);opacity:0;transition:opacity .15s}
+.legenda a>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* angka ribuan tidak membuat baris status turun */
+.legenda b{flex-shrink:0;margin-left:auto;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.legenda svg{flex-shrink:0;width:14px;height:14px;color:var(--muted);opacity:0;transition:opacity .15s}
 .legenda a:hover svg{opacity:1}
 .legenda .pisah{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
 .kartu-gelap{border:0;background:var(--navy);color:#fff}
@@ -183,6 +185,8 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 /* kartu toko sempit (tablet) dengan angka ribuan: batang pindah ke baris kedua supaya angka tidak terpotong */
 .kartu-gelap{container-type:inline-size}
 @container (max-width:300px){.regional a{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.regional .bar{grid-column:1/-1;grid-row:2}}
+/* kartu sangat sempit: nama regional di atas, bar dan angka di bawah, supaya angka ribuan tidak mematahkan nama */
+@container (max-width:200px){.regional a>span:first-child{grid-column:1/-1}.regional .bar{grid-column:1;grid-row:2}}
 .regional .bar{height:7px;border-radius:99px;background:#2a3b5c;overflow:hidden}
 .regional .bar i{display:block;height:100%;border-radius:inherit;background:var(--down)}
 .regional em{font-style:normal;text-align:right;white-space:nowrap;color:#8193b2;font-variant-numeric:tabular-nums}
@@ -281,6 +285,8 @@ table.data{width:100%;border-collapse:collapse;font-size:13.5px}
 table.data th{position:relative;padding:11px clamp(8px,.8vw,12px);background:var(--soft);border-bottom:1px solid var(--border-2);color:var(--ink-2);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;text-align:left;white-space:nowrap}
 table.data th+th:not(.aksi)::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:var(--border-2)}
 table.data td{padding:12px clamp(8px,.8vw,12px);border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:middle}
+/* sel berisi teks panjang (nama toko, problem CCR) boleh turun baris supaya tabel tetap muat di laptop */
+table.data td.lipat{white-space:normal;min-width:120px}
 table.data tbody tr{transition:background .12s}
 table.data tbody tr:hover{background:var(--surface-2)}
 table.data tbody tr[data-no]{cursor:pointer}
@@ -409,6 +415,9 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 .field :is(input,select,textarea):hover{border-color:var(--muted)}
 .field :is(input,select,textarea):focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
 .field textarea{min-height:96px;resize:vertical}
+/* Isian 'kapital' (form CCR): tampil huruf kapital saat diketik, server menyimpannya kapital (ambil_input). */
+.field.kapital :is(input,textarea){text-transform:uppercase}
+.field.kapital ::placeholder{text-transform:none}
 .bantuan{color:var(--muted);font-size:12.5px}
 .pilihan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pilihan label{position:relative;display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border-2);border-radius:10px;cursor:pointer;font-weight:600;transition:border-color .15s,background .15s}
@@ -559,6 +568,8 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 @media (max-width:1100px){
   .waktu>span:first-child,.cari-global span{display:none}
   .cari-global{flex:0 0 auto;margin:0 0 0 auto}
+  .remah>span{display:none}   /* "Monitoring VSAT /" sudah ada di menu samping; judul halaman tetap tampil */
+  .form-tata{grid-template-columns:minmax(0,1fr) 260px}   /* tablet landscape: isian form tetap lega di samping menu */
   .monitor .dash{height:auto;grid-template:"bar bar" auto "ccr co" auto "toko perhatian" auto "tren tren" 320px "down down" auto/minmax(0,1fr) minmax(0,1fr)}
 }
 @media (max-width:900px){
@@ -569,7 +580,7 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
   .utama{margin-left:0}
   .tombol-menu{display:inline-grid}
   .form-tata,.peta-tata{grid-template-columns:minmax(0,1fr)}.form-info{position:static}
-  .peta-kanvas{height:420px}
+  .peta-kanvas{height:min(420px,75vh)}   /* HP landscape: peta tetap muat satu layar */
   .login{grid-template-columns:minmax(0,1fr)}.login-foto{min-height:220px;padding:28px}.login-foto h1{font-size:32px}
 }
 @media (max-width:760px){
@@ -581,11 +592,11 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 @media (max-width:560px){
   .grid-ringkas,.grid-menu,.dua,.pilihan{grid-template-columns:minmax(0,1fr)}
   .waktu,#auto-teks,.cari-global kbd{display:none}
-  .remah{flex:1;min-width:0}.remah b{overflow:hidden;text-overflow:ellipsis}
+  .remah{flex:1}
   .sapaan{padding:20px}.sapaan h1{font-size:21px}
   .kepala-halaman h1{font-size:22px}
   .alat,.cari,.cari input{width:100%}
-  .peta-kanvas{height:320px}
+  .peta-kanvas{height:min(320px,75vh)}
   .monitor .dash{grid-template:"bar" "ccr" "co" "toko" "perhatian" "tren" "down"/minmax(0,1fr)}
   .monitor .tren{height:280px}
   .monitor-bar{flex-wrap:wrap}

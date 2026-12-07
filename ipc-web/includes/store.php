@@ -85,7 +85,7 @@ function tiket_normal(array $r) {
     $r['nama_acl'] = $r['pic'] ?? '';
     $r['jam'] = substr($r['riwayat'][0]['waktu'] ?? '', 11, 5) ?: '00:00';
     unset($r['kategori'], $r['pic']);
-    return $r + ['nama_toko' => '', 'snmp' => '', 'ip_lan' => '', 'no_co' => '', 'edp' => '', 'telepon' => '', 'no_acl' => ''];
+    return $r + ['nama_toko' => '', 'snmp' => '', 'ip_lan' => '', 'no_co' => '', 'edp' => '', 'telepon' => '', 'no_acl' => '', 'escalation' => ''];
 }
 
 function cari_data($nama, $id) {
@@ -123,7 +123,8 @@ function tiket_filter($jenis, array $status = []) {
 
 // Nama PIC yang pernah dipakai, untuk saran saat mengetik.
 function pic_saran() {
-    $nama = array_filter(array_unique(array_column(store_baca('tiket'), 'pic')));
+    // PIC disimpan kapital (field_tiket), saran ikut kapital supaya nama lama dan baru tidak dobel.
+    $nama = array_filter(array_unique(array_map('mb_strtoupper', array_column(store_baca('tiket'), 'pic'))));
     sort($nama);
     return $nama;
 }

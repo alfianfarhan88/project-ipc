@@ -71,7 +71,7 @@ function isiDetail(t) {
   $('#d-info').innerHTML = (t.jenis === 'CCR'
     ? [['Toko', kode(t.kode) + ' ' + esc(t.toko)], cabang, ['Problem', '<b>' + esc(t.masalah) + '</b>'], ['No. CO', strip(t.co, 'mono')],
        ['SNMP', strip(t.snmp, 'mono')], ['IP LAN', strip(t.ip, 'mono')], ['EDP', kontak(t.edp, t.telp)], ['ACL', kontak(t.pic, t.acl_no)],
-       ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]]
+       ['Escalation', strip(t.esk)], ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]]
     : [cabang, ['Kode toko', kode(t.kode)], ['PIC', esc(t.pic)], ['Kategori', kat(t.kat)], ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]])
     .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
   if ($('#d-status')) $('#d-status').innerHTML = STATUS[t.jenis].map(function (s) { return '<button type="button" class="s-' + KLS[s] + '" aria-pressed="' + (s === t.status) + '" data-st="' + s + '">' + s + '</button>'; }).join('');
@@ -170,7 +170,7 @@ function gambarCatatan() {
     if (!baru && em) em.remove();
     if (baru) n++;
   });
-  $('#titik-baru').hidden = !n; $('#titik-baru').textContent = n;
+  $('#titik-baru').hidden = !n; $('#titik-baru').textContent = n > 99 ? '99+' : n;   // dibatasi supaya titik tidak menutupi lonceng
   $('.lonceng').setAttribute('aria-label', 'Catatan serah terima' + (n ? ', ' + n + ' belum dibaca' : ''));
 }
 $('#notif-baca').onclick = function () {
@@ -272,6 +272,8 @@ $('#tema').onclick = function () { setTema(document.documentElement.dataset.tema
 function setMenu(buka) { $('#samping').classList.toggle('terbuka', buka); document.body.classList.toggle('menu-terbuka', buka); $('#tombol-menu').setAttribute('aria-expanded', buka); }
 $('#tombol-menu').onclick = function () { setMenu(!$('#samping').classList.contains('terbuka')); };
 document.addEventListener('click', function (e) { if ($('#samping').classList.contains('terbuka') && !e.target.closest('#samping,#tombol-menu')) setMenu(false); });
+// tooltip nama lengkap hanya untuk label menu yang terpotong "…" (dicek saat disorot, karena lencana dan scrollbar bisa berubah)
+$('#samping').addEventListener('mouseover', function (e) { var s = e.target.closest('.submenu a>span:not(.lencana)'); if (s) s.title = s.scrollWidth > s.clientWidth ? s.textContent : ''; });
 
 // ---------- pintasan keyboard ----------
 document.addEventListener('keydown', function (e) {

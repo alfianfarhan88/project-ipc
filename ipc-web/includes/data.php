@@ -105,13 +105,19 @@ $status_co  = ['Open', 'Inprogress', 'Waiting Approval', 'Resolved'];
 
 /*
  * ISIAN FORM: [label, nama, jenis, opsi]. jenis: text, number, select, pilihan (kartu), textarea, teks_saran (opsi = saran),
- * ip, date, time, koordinat. Kunci tambahan: 'opsional' => true (boleh kosong), 'contoh' (placeholder), 'penuh' (selebar form).
+ * ip, date, time, koordinat. Kunci tambahan: 'opsional' => true (boleh kosong), 'contoh' (placeholder), 'penuh' (selebar form),
+ * 'kapital' => true (tampil dan disimpan huruf kapital).
  */
 const PROBLEM_SARAN = ['VSAT DOWN', 'SQF 0', 'SQF 15', 'TXCODE 13', 'TOKO RENOV'];
 
+// Semua isian teks (text, teks_saran, textarea) di form CCR, CO, dan toko huruf kapital.
+function kapital(array $fields) {
+    return array_map(function ($f) { return in_array($f[2], ['text', 'teks_saran', 'textarea'], true) ? $f + ['kapital' => true] : $f; }, $fields);
+}
+
 // Isian tiket CCR (form input dan ubah). Nama toko, cabang, SNMP, dan IP LAN diisi otomatis dari kode toko (assets/js/ccr.js).
 function field_ccr() {
-    return [
+    return kapital([
         ['Kode toko', 'kode', 'text', 'contoh' => 'F79U'],
         ['Nama toko', 'nama_toko', 'text', 'contoh' => 'Randu Belatung'],
         ['Cabang', 'cabang', 'select', cabang_opsi(), 'penuh' => true],
@@ -127,13 +133,14 @@ function field_ccr() {
         ['Telepon EDP', 'telepon', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
         ['Nama ACL', 'nama_acl', 'text', 'opsional' => true, 'contoh' => 'Nama teknisi ACL'],
         ['No. ACL', 'no_acl', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
-    ];
+        ['Escalation', 'escalation', 'text', 'opsional' => true, 'contoh' => 'Tim atau pihak tujuan eskalasi'],
+    ]);
 }
 // Bagian form CCR (input dan ubah): [judul, nama isian, teks bantuan].
 const BAGIAN_CCR = [
     ['Lokasi toko', ['kode', 'nama_toko', 'cabang', 'snmp', 'ip_lan'], 'Ketik kode toko: nama toko, cabang, SNMP, dan IP LAN terisi otomatis bila tokonya ada di DB Map VSAT.'],
     ['Detail masalah', ['problem', 'no_co', 'tanggal', 'jam', 'status', 'keterangan'], ''],
-    ['Kontak', ['edp', 'telepon', 'nama_acl', 'no_acl'], ''],
+    ['Kontak dan eskalasi', ['edp', 'telepon', 'nama_acl', 'no_acl', 'escalation'], ''],
 ];
 
 // $jenis: 'CCR' atau 'CO'. PIC CO diketik bebas (ada saran dari nama yang pernah dipakai).
@@ -151,11 +158,11 @@ function field_tiket($jenis, $dengan_status = false) {
         $f[] = ['Status', 'status', 'select', ['Open', 'Inprogress', 'Waiting Approval', 'Resolved', 'Cancel']];
     }
     $f[] = ['Keterangan', 'keterangan', 'textarea'];
-    return $f;
+    return kapital($f);
 }
 
 function field_toko() {
-    return [
+    return kapital([
         ['Kode toko', 'kode', 'text'],
         ['Nama toko', 'nama', 'text'],
         ['Cabang', 'cabang', 'select', cabang_opsi(true)],
@@ -164,7 +171,7 @@ function field_toko() {
         ['Koordinat (lat, lng)', 'koordinat', 'koordinat'],
         ['SNMP', 'snmp', 'ip', 'opsional' => true, 'contoh' => 'Contoh 10.148.7.2'],
         ['IP LAN', 'ip_lan', 'ip', 'opsional' => true, 'contoh' => 'Contoh 10.148.7.1'],
-    ];
+    ]);
 }
 
 $pages = [
