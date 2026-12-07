@@ -47,13 +47,13 @@ foreach ($menu_samping as $grup_menu => $item_menu) {
   <div class="notif-kepala"><div><b id="notif-judul">Catatan serah terima</b><small>Pesan dari shift sebelumnya</small></div><button class="tautan" type="button" id="notif-baca">Tandai dibaca</button></div>
   <ul class="catatan-daftar" id="catatan" data-segar>
     <?php foreach ($catatan as $c): ?>
-    <li data-w="<?= strtotime($c['waktu']) ?>"<?= $c['user'] === ($_SESSION['username'] ?? '') ? ' data-saya' : '' ?>><span class="avatar"><?= e(inisial($c['nama'])) ?></span><div><b><?= e($c['nama']) ?></b><time datetime="<?= e($c['waktu']) ?>"><?= e(waktu_hari($c['waktu'])) ?></time><p><?= e($c['teks']) ?></p></div></li>
+    <li data-w="<?= strtotime($c['waktu']) ?>"<?= $c['user'] === ($_SESSION['username'] ?? '') ? ' data-saya' : '' ?>><span class="avatar"><?= e(inisial($c['nama'])) ?></span><div><b><?= e($c['nama']) ?></b><time datetime="<?= e($c['waktu']) ?>"><?= e(waktu_hari($c['waktu'])) ?></time><p><?= e($c['teks']) ?></p></div><?php if (boleh_hapus_catatan($c)): ?><button class="ikon-tombol merah" type="button" data-hapus-catatan="<?= e($c['id']) ?>" aria-label="Hapus catatan dari <?= e($c['nama']) ?>" title="Hapus"><?= ikon('trash') ?></button><?php endif; ?></li>
     <?php endforeach; ?>
     <?php if (!$catatan): ?><li><p>Belum ada catatan dari shift sebelumnya.</p></li><?php endif; ?>
   </ul>
   <?php if (bisa_input()): ?>
   <form class="catatan-tulis" id="catatan-form" method="post" action="catatan.php" novalidate>
-    <?= csrf_field() ?><input type="hidden" name="kembali" value="">
+    <?= csrf_field() ?><input type="hidden" name="kembali" value=""><input type="hidden" name="hapus" value="">
     <textarea id="catatan-isi" name="teks" maxlength="1000" aria-label="Catatan untuk shift berikutnya" placeholder="Tulis catatan untuk shift berikutnya"></textarea>
     <div><span class="galat" id="catatan-galat" role="alert"></span><button class="tombol kecil" type="submit"><?= ikon('send') ?>Kirim</button></div>
   </form>
@@ -77,7 +77,7 @@ foreach ($menu_samping as $grup_menu => $item_menu) {
 <form id="form-hapus" method="post" action="hapus.php" hidden><?= csrf_field() ?><input type="hidden" name="t"><input type="hidden" name="id"><input type="hidden" name="kembali"></form>
 <?php endif; ?>
 <?php if (bisa_input()): ?>
-<form id="form-status" method="post" hidden><?= csrf_field() ?><?php foreach (['cabang', 'kode', 'pic', 'kategori', 'status', 'keterangan'] as $k): ?><input type="hidden" name="<?= $k ?>"><?php endforeach; ?></form>
+<form id="form-status" method="post" hidden><?= csrf_field() ?><span data-isian></span></form>
 <?php endif; ?>
 
 <script type="application/json" id="data-app"><?= json_aman(['saya' => $_SESSION['nama'] ?? '', 'input' => bisa_input(), 'kelola' => bisa_kelola(), 'halaman' => $halaman_palet]) ?></script>

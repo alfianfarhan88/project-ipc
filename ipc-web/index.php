@@ -23,12 +23,12 @@ foreach ($tiket as $r) {
 // [ikon, gaya ikon, keterangan, [status => tujuan klik]]
 $kartu = [
     'CCR' => ['ticket', '--wash:var(--accent-wash);--w:var(--accent)', 'Laporan masalah VSAT di toko.', [
-        'Open' => 'problem_vsat_open.php?status=Open', 'Inprogress' => 'problem_vsat_open.php?status=Inprogress', 'Resolved' => 'problem_vsat_close.php']],
+        'Open' => 'problem_vsat_open.php', 'Close' => 'problem_vsat_close.php']],
     'CO' => ['swap', '--wash:var(--orange-wash);--w:#d9701a', 'Change order perangkat dan layanan VSAT.', [
         'Open' => 'list_co.php?status=Open', 'Inprogress' => 'list_co.php?status=Inprogress', 'Waiting Approval' => 'list_co.php?status=Waiting+Approval',
         'Resolved' => 'co_vsat_closed.php', 'Cancel' => 'co_vsat_cancel.php']],
 ];
-$warna = ['Open' => 'open', 'Inprogress' => 'progress', 'Waiting Approval' => 'waiting', 'Resolved' => 'resolved', 'Cancel' => 'cancel'];
+$warna = ['Open' => 'open', 'Inprogress' => 'progress', 'Waiting Approval' => 'waiting', 'Resolved' => 'resolved', 'Close' => 'resolved', 'Cancel' => 'cancel'];
 
 /* ---------- toko ---------- */
 $toko = toko_filter();
@@ -123,7 +123,7 @@ require __DIR__ . '/includes/layout_top.php';
       <div class="panel-kepala"><div class="panel-judul"><?= ikon('clock') ?><h2>Perlu perhatian</h2></div><span class="redup" style="font-size:12.5px">Tiket berjalan paling lama</span></div>
       <ul class="daftar" id="perhatian" data-segar>
         <?php foreach ($perhatian as $r): ?>
-        <li><button type="button" data-no="<?= e($r['no']) ?>"><span class="usia <?= kelas_umur($r) ?>"><b><?= umur_hari($r) ?></b>hari</span><span class="perhatian-teks"><span><span class="mono"><?= e($r['no']) ?></span><?= pill($r['status']) ?></span><small><?= $r['jenis'] ?> &middot; <?= e(cabang_label($r['cabang'])) ?> &middot; toko <?= e($r['kode']) ?> &middot; <?= e(str_replace('VSAT ', '', $r['kategori'])) ?></small></span><?= orang($r['pic']) ?><?= ikon('kanan') ?></button></li>
+        <li><button type="button" data-no="<?= e($r['no']) ?>"><span class="usia <?= kelas_umur($r) ?>"><b><?= umur_hari($r) ?></b>hari</span><span class="perhatian-teks"><span><span class="mono"><?= e($r['no']) ?></span><?= pill($r['status']) ?></span><small><?= $r['jenis'] ?> &middot; <?= e(cabang_label($r['cabang'])) ?> &middot; toko <?= e($r['kode']) ?> &middot; <?= e(tiket_masalah($r)) ?></small></span><?= tiket_pic($r) !== '' ? orang(tiket_pic($r)) : '' ?><?= ikon('kanan') ?></button></li>
         <?php endforeach; ?>
         <?php if (!$perhatian): ?><li class="redup">Tidak ada tiket yang masih berjalan.</li><?php endif; ?>
       </ul>

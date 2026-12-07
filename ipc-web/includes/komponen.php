@@ -3,7 +3,9 @@
 require_once __DIR__ . '/tabel.php';
 
 const BULAN_PENDEK = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const STATUS_TIKET = ['Open', 'Inprogress', 'Waiting Approval', 'Resolved', 'Cancel'];
+const BULAN_PANJANG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+// Urutan status untuk pengurutan tabel. CO: Open s.d. Cancel, CCR: Open dan Close.
+const STATUS_TIKET = ['Open', 'Inprogress', 'Waiting Approval', 'Resolved', 'Close', 'Cancel'];
 
 /* ---------- angka dan waktu ---------- */
 
@@ -18,9 +20,11 @@ function persen($a, $b) {
 
 function tanggal_id() {
     $hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-    $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-    return $hari[(int)date('w')] . ', ' . date('j') . ' ' . $bulan[(int)date('n')] . ' ' . date('Y');
+    return $hari[(int)date('w')] . ', ' . date('j') . ' ' . BULAN_PANJANG[date('n') - 1] . ' ' . date('Y');
 }
+
+// "2026-12" -> "Desember 2026" (pilihan periode tabel CCR).
+function bulan_tahun($ym) { return BULAN_PANJANG[(int)substr($ym, 5, 2) - 1] . ' ' . substr($ym, 0, 4); }
 
 // "2026-12-06 08:12:00" -> "6 Des 2026 08:12". $jam = false: tanpa jam, $tahun = false: tanpa tahun.
 function tgl_id($waktu, $jam = true, $tahun = true) {
@@ -113,7 +117,7 @@ function ikon_sprite() {
 
 function kelas_status($s) {
     $m = ['Open' => 'open', 'Inprogress' => 'inprogress', 'Waiting Approval' => 'waiting',
-          'Resolved' => 'resolved', 'Up' => 'resolved', 'Cancel' => 'cancel', 'Down' => 'cancel'];
+          'Resolved' => 'resolved', 'Close' => 'resolved', 'Up' => 'resolved', 'Cancel' => 'cancel', 'Down' => 'cancel'];
     return $m[$s] ?? 'abu';
 }
 
@@ -132,6 +136,14 @@ function orang($nama, $foto = '') { return '<span class="orang">' . avatar($nama
 function kode($k) { return '<span class="kode">' . e($k) . '</span>'; }
 function cabang_html($kode) { global $master_cabang; return kode($kode) . ' ' . e($master_cabang[$kode][0] ?? ''); }
 function kat_html($k) { return '<span class="kat">' . ikon($k === 'VSAT Down' ? 'wifi-off' : 'signal') . e(str_replace('VSAT ', '', $k)) . '</span>'; }
+// Isi kosong ditampilkan sebagai tanda strip.
+function atau_strip($v, $kelas = '') { return $v !== '' && $v !== null ? '<span class="' . $kelas . '">' . e($v) . '</span>' : '<span class="redup">&ndash;</span>'; }
+
+// Masalah dan orang lapangan tiket: CCR = Problem dan Nama ACL, CO = Kategori dan PIC.
+function tiket_masalah(array $r) { return $r['problem'] ?? str_replace('VSAT ', '', $r['kategori'] ?? ''); }
+function tiket_pic(array $r) { return $r['nama_acl'] ?? ($r['pic'] ?? ''); }
+// Waktu tiket dibuka: CCR punya jam open, CO hanya tanggal.
+function tiket_dibuka(array $r, $tahun = true) { return tgl_id($r['tanggal'] . (!empty($r['jam']) ? ' ' . $r['jam'] : ''), !empty($r['jam']), $tahun); }
 
 // Tiket berjalan 7 hari ke atas = lama, 21 hari ke atas = kritis.
 function kelas_umur(array $r) { $h = umur_hari($r); return !berjalan($r) ? '' : ($h >= 21 ? 'kritis' : ($h >= 7 ? 'lama' : '')); }
@@ -154,10 +166,17 @@ function ringkas_toko(array $r) { return kode($r['kode']) . ' ' . e($r['nama']) 
 // Kolom Aksi tabel tiket ada kalau akun boleh ubah atau hapus.
 function aksi_tiket() { return bisa_input() || bisa_kelola(); }
 
+// Kolom: CCR = No (+No. CO), Dibuka, Toko, Cabang, SNMP, IP LAN, Problem, Status; CO = No, Cabang, Kode toko, PIC, Kategori, Status, NOC, Durasi.
 function baris_tiket(array $r, $aksi = false) {
-    $h = '<tr data-no="' . e($r['no']) . '" class="s-' . kelas_status($r['status']) . '"><td><button class="tautan-no" type="button">' . e($r['no']) . '</button></td>'
-       . '<td>' . cabang_html($r['cabang']) . '</td><td>' . kode($r['kode']) . '</td><td>' . e($r['pic']) . '</td><td>' . kat_html($r['kategori']) . '</td>'
-       . '<td>' . pill($r['status']) . '</td><td>' . orang($r['noc'] ?? ($r['oleh'] ?? '-')) . '</td><td>' . umur_html($r) . '</td>';
+    $h = '<tr data-no="' . e($r['no']) . '" class="s-' . kelas_status($r['status']) . '"><td><button class="tautan-no" type="button">' . e($r['no']) . '</button>';
+    if ($r['jenis'] === 'CCR') {
+        $h .= ($r['no_co'] !== '' ? '<br><small class="redup mono">CO ' . e($r['no_co']) . '</small>' : '') . '</td>'
+            . '<td class="mono">' . e(tiket_dibuka($r, false)) . '</td><td>' . kode($r['kode']) . ' ' . e($r['nama_toko']) . '</td><td>' . cabang_html($r['cabang']) . '</td>'
+            . '<td>' . atau_strip($r['snmp'], 'mono') . '</td><td>' . atau_strip($r['ip_lan'], 'mono') . '</td><td><b>' . e($r['problem']) . '</b></td><td>' . pill($r['status']) . '</td>';
+    } else {
+        $h .= '</td><td>' . cabang_html($r['cabang']) . '</td><td>' . kode($r['kode']) . '</td><td>' . e($r['pic']) . '</td><td>' . kat_html($r['kategori']) . '</td>'
+            . '<td>' . pill($r['status']) . '</td><td>' . orang($r['noc'] ?? ($r['oleh'] ?? '-')) . '</td><td>' . umur_html($r) . '</td>';
+    }
     if ($aksi) {
         $h .= '<td class="aksi"><span class="aksi-grup">';
         if (bisa_input()) $h .= '<a class="tombol-aksi" href="' . e(tautan_ubah('tiket', $r['id'])) . '" title="Ubah status atau data tiket">' . ikon('edit') . 'Ubah</a>';
@@ -173,6 +192,7 @@ function baris_toko(array $r) {
     $menit = toko_down_menit($r);
     $ms = (int)$r['latency'];
     $h = '<tr' . ($down ? ' class="s-cancel"' : '') . '><td>' . kode($r['kode']) . '</td><td>' . e($r['nama']) . '</td><td>' . e(cabang_label($r['cabang'] ?? '')) . '</td>'
+       . '<td>' . atau_strip($r['snmp'] ?? '', 'mono') . '</td><td>' . atau_strip($r['ip_lan'] ?? '', 'mono') . '</td>'
        . '<td>' . ($down ? pill('Down') . ($menit !== null ? ' <small class="redup">' . lama_teks($menit) . '</small>' : '') : pill('Up')) . '</td>'
        . '<td' . (!$down && $ms > 800 ? ' class="lat-tinggi"' : '') . '>' . ($down ? '&ndash;' : $ms . ' ms') . '</td>'
        . '<td><a class="koor" href="map_vsat_toko_ipc.php?kode=' . urlencode($r['kode']) . '" title="Lihat di map">' . e($r['lat'] . ', ' . $r['lng']) . '</a></td>';
@@ -196,14 +216,21 @@ function baris_kosong($kolom, $teks, $tombol = '') {
 // Data satu tiket untuk laci detail dan palet pencarian (assets/js/app.js).
 function tiket_json(array $r) {
     global $master_cabang;
+    static $isian = [];
+    $isian[$r['jenis']] = $isian[$r['jenis']] ?? array_column(field_tiket($r['jenis'], true), 1);
     return [
         'id' => $r['id'], 'jenis' => $r['jenis'], 'no' => $r['no'], 'status' => $r['status'],
-        'cab' => $r['cabang'], 'nama' => $master_cabang[$r['cabang']][0] ?? '', 'kode' => $r['kode'], 'pic' => $r['pic'],
-        'kat' => $r['kategori'], 'noc' => $r['noc'] ?? ($r['oleh'] ?? '-'), 'dibuka' => tgl_id($r['tanggal'], false),
+        'cab' => $r['cabang'], 'nama' => $master_cabang[$r['cabang']][0] ?? '', 'kode' => $r['kode'], 'pic' => tiket_pic($r),
+        'kat' => $r['kategori'] ?? '', 'masalah' => tiket_masalah($r), 'noc' => $r['noc'] ?? ($r['oleh'] ?? '-'), 'dibuka' => tiket_dibuka($r),
+        // Khusus CCR (kosong untuk CO).
+        'toko' => $r['nama_toko'] ?? '', 'snmp' => $r['snmp'] ?? '', 'ip' => $r['ip_lan'] ?? '', 'co' => $r['no_co'] ?? '',
+        'acl_no' => $r['no_acl'] ?? '', 'edp' => $r['edp'] ?? '', 'telp' => $r['telepon'] ?? '',
         'hari' => umur_hari($r), 'umur' => kelas_umur($r), 'ket' => $r['keterangan'] ?? '',
         'riwayat' => array_map(function ($h) {
             return ['w' => tgl_id($h['waktu']), 'o' => $h['oleh'], 'a' => str_replace(' -> ', ' → ', $h['aksi'])];
         }, $r['riwayat'] ?? []),
+        // Semua isian form ubah (nama => nilai), dikirim ulang oleh "ubah status cepat" di laci detail.
+        'isi' => array_merge(array_fill_keys($isian[$r['jenis']], ''), array_intersect_key($r, array_flip($isian[$r['jenis']]))),
     ];
 }
 
@@ -251,14 +278,17 @@ function parse_koordinat($v) {
     return ($lat >= -90 && $lat <= 90 && $lng >= -180 && $lng <= 180) ? [$lat, $lng] : null;
 }
 
-// Satu isian form. $f = [label, nama, jenis, (opsi untuk select)]. Pesan salah per kolom diisi JS (span .galat).
-// $contoh = placeholder (form input tiket); koordinat selalu memakai contoh bawaannya.
+// Satu isian form. $f = isian (lihat ISIAN FORM di data.php). Pesan salah per kolom diisi JS (span .galat).
+// $contoh = placeholder, bawaannya $f['contoh']; koordinat selalu memakai contoh bawaannya.
 function cetak_field($f, $nilai = '', $contoh = '') {
     [$label, $nama, $jenis] = $f;
+    if ($jenis === 'pilihan') { cetak_pilihan($f, $nilai); return; }
+    $contoh = $contoh !== '' ? $contoh : ($f['contoh'] ?? '');
     $ph = $contoh !== '' ? ' placeholder="' . e($contoh) . '"' : '';
-    echo '<div class="field' . (in_array($jenis, ['textarea', 'koordinat'], true) ? ' full' : '') . '"><label for="' . $nama . '">' . e($label) . '</label>';
+    $wajib = empty($f['opsional']) ? ' required' : '';
+    echo '<div class="field' . (in_array($jenis, ['textarea', 'koordinat'], true) || !empty($f['penuh']) ? ' full' : '') . '"><label for="' . $nama . '">' . e($label) . '</label>';
     if ($jenis === 'select') {
-        echo '<select id="' . $nama . '" name="' . $nama . '" required><option value="">Pilih...</option>';
+        echo '<select id="' . $nama . '" name="' . $nama . '"' . $wajib . '><option value="">Pilih...</option>';
         $bertanda = opsi_bertanda($f[3]);
         foreach ($f[3] as $v => $teks) {
             $val = $bertanda ? $v : $teks;
@@ -268,27 +298,42 @@ function cetak_field($f, $nilai = '', $contoh = '') {
     } elseif ($jenis === 'textarea') {
         echo '<textarea id="' . $nama . '" name="' . $nama . '" rows="4"' . $ph . '>' . e($nilai) . '</textarea>';
     } elseif ($jenis === 'teks_saran') {
-        echo '<input id="' . $nama . '" name="' . $nama . '" type="text" list="saran_' . $nama . '" autocomplete="off"' . $ph . ' value="' . e($nilai) . '" required>';
+        echo '<input id="' . $nama . '" name="' . $nama . '" type="text" list="saran_' . $nama . '" autocomplete="off"' . $ph . ' value="' . e($nilai) . '"' . $wajib . '>';
         echo '<datalist id="saran_' . $nama . '">';
-        foreach (pic_saran() as $o) echo '<option value="' . e($o) . '">';
+        foreach ($f[3] ?? pic_saran() as $o) echo '<option value="' . e($o) . '">';
         echo '</datalist>';
     } elseif ($jenis === 'koordinat') {
         echo '<input id="' . $nama . '" name="' . $nama . '" type="text" placeholder="-7.2575, 112.7521" value="' . e($nilai) . '" required>';
         echo '<small class="bantuan">Di Google Maps, klik kanan titik toko lalu klik angka koordinat paling atas untuk menyalin.</small>';
+    } elseif ($jenis === 'ip') {
+        // pattern + title dipakai cek browser (form input) dan assets/js/ubah.js; server memeriksa lagi di ambil_input.
+        echo '<input id="' . $nama . '" name="' . $nama . '" type="text" inputmode="decimal" pattern="(\d{1,3}\.){3}\d{1,3}" title="Tulis alamat IP, contoh 10.148.7.2."'
+           . $ph . ' value="' . e($nilai) . '"' . $wajib . '>';
     } else {
-        echo '<input id="' . $nama . '" name="' . $nama . '" type="' . $jenis . '"' . ($jenis === 'number' ? ' min="0"' : '') . $ph . ' value="' . e($nilai) . '" required>';
+        echo '<input id="' . $nama . '" name="' . $nama . '" type="' . $jenis . '"' . ($jenis === 'number' ? ' min="0"' : '') . $ph . ' value="' . e($nilai) . '"' . $wajib . '>';
     }
     echo '<span class="galat" id="' . $nama . '-galat" role="alert" hidden></span></div>';
 }
 
-// Kategori sebagai kartu pilihan (form input tiket). Tanpa nilai: pilihan pertama.
+// Isian jenis 'pilihan': kartu radio selebar form (kategori CO, status CCR). Tanpa nilai: pilihan pertama.
 function cetak_pilihan($f, $nilai = '') {
-    echo '<div class="field"><span id="' . $f[1] . '-label">' . e($f[0]) . '</span><div class="pilihan" role="radiogroup" aria-labelledby="' . $f[1] . '-label">';
+    $ikon = ['VSAT Down' => 'wifi-off', 'Open' => 'alert', 'Close' => 'resolved'];
+    echo '<div class="field full"><span id="' . $f[1] . '-label">' . e($f[0]) . '</span><div class="pilihan" role="radiogroup" aria-labelledby="' . $f[1] . '-label">';
     foreach ($f[3] as $i => $o) {
         $pilih = $nilai === '' ? $i === 0 : $o === $nilai;
-        echo '<label><input type="radio" name="' . $f[1] . '" value="' . e($o) . '"' . ($pilih ? ' checked' : '') . '>' . ikon($o === 'VSAT Down' ? 'wifi-off' : 'signal') . e($o) . '</label>';
+        echo '<label><input type="radio" name="' . $f[1] . '" value="' . e($o) . '"' . ($pilih ? ' checked' : '') . '>' . ikon($ikon[$o] ?? 'signal') . e($o) . '</label>';
     }
     echo '</div></div>';
+}
+
+// Form bersekat bernomor (form input CCR, ubah.php). $bagian = [[judul, [nama isian], teks bantuan], ...],
+// $f = isian menurut nama (array_column($fields, null, 1)), $nilai = nilai awal menurut nama.
+function cetak_bagian(array $bagian, array $f, array $nilai) {
+    foreach ($bagian as $i => $b) {
+        echo '<section><h2><span>' . ($i + 1) . '</span>' . e($b[0]) . '</h2><div class="dua">';
+        foreach ($b[1] as $k) cetak_field($f[$k], $nilai[$k] ?? '');
+        echo '</div>' . (!empty($b[2]) ? '<p class="bantuan">' . e($b[2]) . '</p>' : '') . '</section>';
+    }
 }
 
 // Ambil dan periksa isian dari $_POST. Pesan kesalahan (jika ada) masuk ke $galat.
@@ -298,16 +343,22 @@ function ambil_input(array $fields, &$galat) {
     foreach ($fields as $f) {
         $v = trim((string)($_POST[$f[1]] ?? ''));
         $v = mb_substr($v, 0, $f[2] === 'textarea' ? 1000 : 100);
-        if ($f[2] === 'select' && !in_array($v, opsi_nilai($f[3]), true)) {
+        if ($v === '') {
+            if ($f[2] !== 'textarea' && empty($f['opsional'])) $galat = 'Kolom "' . $f[0] . '" wajib diisi.';
+        } elseif (in_array($f[2], ['select', 'pilihan'], true) && !in_array($v, opsi_nilai($f[3]), true)) {
             $galat = 'Pilihan "' . $f[0] . '" tidak valid.';
         } elseif ($f[2] === 'number' && !ctype_digit($v)) {
             $galat = 'Kolom "' . $f[0] . '" harus berupa angka.';
         } elseif ($f[2] === 'koordinat' && parse_koordinat($v) === null) {
             $galat = 'Koordinat harus berbentuk "lat, lng", contoh: -7.2575, 112.7521.';
-        } elseif ($f[2] !== 'textarea' && $v === '') {
-            $galat = 'Kolom "' . $f[0] . '" wajib diisi.';
+        } elseif ($f[2] === 'ip' && !filter_var($v, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            $galat = 'Kolom "' . $f[0] . '" harus alamat IP, contoh 10.148.7.2.';
+        } elseif ($f[2] === 'date' && (!($d = DateTime::createFromFormat('!Y-m-d', $v)) || $d->format('Y-m-d') !== $v)) {
+            $galat = 'Kolom "' . $f[0] . '" harus tanggal yang benar.';
+        } elseif ($f[2] === 'time' && !preg_match('/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/', $v)) {
+            $galat = 'Kolom "' . $f[0] . '" harus jam yang benar, contoh 10:13.';
         }
-        $hasil[$f[1]] = $v;
+        $hasil[$f[1]] = $f[2] === 'time' ? substr($v, 0, 5) : $v;
     }
     return $hasil;
 }

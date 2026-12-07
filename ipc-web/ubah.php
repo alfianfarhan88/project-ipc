@@ -33,7 +33,8 @@ if ($t === 'tiket') {
         $rec = toko_lengkapi($rec);
         $judul = 'Ubah Toko ' . $rec['kode'];
     } else {
-        $rec = ['id' => '', 'regional' => max(1, min(4, (int)($_GET['reg'] ?? 1))), 'kode' => '', 'nama' => '', 'cabang' => '', 'status' => 'Up', 'latency' => '0 ms'];
+        $rec = ['id' => '', 'regional' => max(1, min(4, (int)($_GET['reg'] ?? 1))), 'kode' => '', 'nama' => '', 'cabang' => '', 'status' => 'Up', 'latency' => '0 ms',
+                'snmp' => '', 'ip_lan' => ''];
         $judul = 'Tambah Toko';
     }
     $nama = 'toko';
@@ -65,21 +66,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($nama === 'tiket') {
                 $status_lama = $lama['status'];
                 $status_baru = $rec['status'];
-                $berubah = false;
+                $label = array_column($fields, 0, 1);
+                $beda = [];
                 foreach ($in as $k => $v) {
-                    if ((string)($lama[$k] ?? '') !== (string)$v) { $berubah = true; break; }
+                    if ((string)($lama[$k] ?? '') !== (string)$v) $beda[] = $label[$k];
                 }
-                if (!$berubah) pergi('Data tiket masih sama, tidak ada yang disimpan.', $kembali, 'info', 'Tidak ada perubahan');
+                if (!$beda) pergi('Data tiket masih sama, tidak ada yang disimpan.', $kembali, 'info', 'Tidak ada perubahan');
 
                 // Nama pengubah dan penutup tiket terisi otomatis dari akun yang login.
-                if (in_array($status_baru, ['Resolved', 'Cancel'], true)) {
+                if (!berjalan($rec)) {
                     if (empty($rec['selesai'])) $rec['selesai'] = date('Y-m-d');
                     if ($status_lama !== $status_baru || empty($rec['ditutup_oleh'])) $rec['ditutup_oleh'] = $_SESSION['nama'] ?? '';
                 } else {
                     $rec['selesai'] = '';
                     $rec['ditutup_oleh'] = '';
                 }
-                riwayat_tambah($rec, $status_lama !== $status_baru ? 'Status: ' . $status_lama . ' -> ' . $status_baru : 'Data diubah');
+                riwayat_tambah($rec, $status_lama !== $status_baru ? 'Status: ' . $status_lama . ' -> ' . $status_baru : 'Data diubah: ' . implode(', ', $beda));
             } else {
                 $rec['latency'] = (int)$rec['latency'] . ' ms';
                 $rec['regional'] = region_cabang($rec['cabang']);
@@ -92,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             if (simpan_data($nama, $rec)) {
                 if ($nama === 'tiket') {
-                    $peristiwa = ['Resolved' => 'Close', 'Cancel' => 'Cancel', 'Waiting Approval' => 'Waiting Approval'];
+                    $peristiwa = ['Resolved' => 'Close', 'Close' => 'Close', 'Cancel' => 'Cancel', 'Waiting Approval' => 'Waiting Approval'];
                     if ($status_lama !== $status_baru) {
                         $aksi_log = ($peristiwa[$status_baru] ?? 'Ubah status') . ' ' . $rec['jenis'];
                         $detail = $rec['no'] . ', ' . $status_lama . ' -> ' . $status_baru;
@@ -113,18 +115,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 /* ---------- tampilan ---------- */
-$deskripsi = $nama === 'tiket' ? 'Perbarui status dan detail tiket. Kolom Keterangan boleh kosong.' : 'Perbarui data master toko. Semua kolom wajib diisi.';
+$ccr = $nama === 'tiket' && $rec['jenis'] === 'CCR';
+$deskripsi = $ccr ? 'Perbarui data dan status tiket CCR.'
+    : ($nama === 'tiket' ? 'Perbarui status dan detail tiket. Kolom Keterangan boleh kosong.' : 'Perbarui data master toko. SNMP dan IP LAN boleh kosong.');
 // Menu samping dan tautan kembali mengikuti halaman asal.
 $halaman_aktif = strtok($kembali, '?');
 $slug_asal = basename($halaman_aktif, '.php');
 $judul_asal = $halaman_aktif === 'index.php' ? 'Dashboard' : ($pages[$slug_asal]['judul'] ?? ($halaman_aktif === 'log_aktivitas.php' ? 'Log Aktivitas' : 'halaman sebelumnya'));
 $kepala_atas = '<a class="tautan kembali" href="' . e($kembali) . '">' . ikon('kanan') . 'Kembali ke ' . e($judul_asal) . '</a>';
-$skrip = ['ubah.js'];
+$skrip = $ccr ? ['ubah.js', 'ccr.js'] : ['ubah.js'];
 
 $f = array_column($fields, null, 1);
-$bagian = $nama === 'tiket'
-    ? [['Lokasi toko', ['cabang', 'kode']], [$rec['jenis'] === 'CO' ? 'Detail change order' : 'Detail masalah', ['pic', 'kategori', 'status', 'keterangan']]]
-    : [['Data toko', ['kode', 'nama', 'cabang', 'koordinat']], ['Status link', ['status', 'latency']]];
+$bagian = $ccr ? BAGIAN_CCR : ($nama === 'tiket'
+    ? [['Lokasi toko', ['cabang', 'kode']], ['Detail change order', ['pic', 'kategori', 'status', 'keterangan']]]
+    : [['Data toko', ['kode', 'nama', 'cabang', 'koordinat']], ['Jaringan', ['snmp', 'ip_lan']], ['Status link', ['status', 'latency']]]);
 
 // Isi kartu info di samping form: [label, html].
 function info_dl(array $baris) {
@@ -140,12 +144,7 @@ if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<sp
   <div class="tumpuk">
     <form class="panel form-isi muncul" method="post" novalidate id="u-form"<?= $nama === 'tiket' ? ' data-tiket="' . e($rec['no']) . '" data-status="' . e($rec['status']) . '"' : '' ?>>
       <?= csrf_field() ?>
-      <?php foreach ($bagian as $i => [$judul_bagian, $isi]): ?>
-      <section>
-        <h2><span><?= $i + 1 ?></span><?= e($judul_bagian) ?></h2>
-        <div class="dua"><?php foreach ($isi as $k) cetak_field($f[$k], $nilai[$k] ?? ''); ?></div>
-      </section>
-      <?php endforeach; ?>
+      <?php cetak_bagian($bagian, $f, $nilai); ?>
       <div class="form-aksi">
         <?php if (!$tambah && bisa_kelola()): ?>
         <button class="tombol abu bahaya" type="button"<?= $nama === 'tiket'
@@ -172,10 +171,15 @@ if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<sp
     <?php if ($nama === 'tiket'):
         $riw = $rec['riwayat'] ?? [];
         $akhir = end($riw);
-        $info = [['Status', pill($rec['status'])], ['Kategori', kat_html($rec['kategori'])], ['Cabang', cabang_html($rec['cabang'])],
-                 ['Regional', REGIONAL[region_cabang($rec['cabang'])] ?? '-'], ['Kode toko', kode($rec['kode'])], ['PIC', e($rec['pic'])],
-                 ['Dibuat oleh', e($rec['noc'] ?? ($rec['oleh'] ?? '-'))], ['Dibuka', e(tgl_id($riw[0]['waktu'] ?? $rec['tanggal'], isset($riw[0])))],
-                 ['Durasi', umur_html($rec)], ['Terakhir diubah', count($riw) > 1 ? e(nama_depan($akhir['oleh']) . ', ' . tgl_id($akhir['waktu'])) : 'Belum pernah']];
+        $regional = ['Regional', REGIONAL[region_cabang($rec['cabang'])] ?? '-'];
+        $noc = e($rec['noc'] ?? ($rec['oleh'] ?? '-'));
+        $info = $ccr
+            ? [['Status', pill($rec['status'])], ['Toko', kode($rec['kode']) . ' ' . e($rec['nama_toko'])], ['Cabang', cabang_html($rec['cabang'])], $regional,
+               ['Problem', '<b>' . e($rec['problem']) . '</b>'], ['No. CO', atau_strip($rec['no_co'], 'mono')], ['NOC', $noc], ['Dibuka', e(tiket_dibuka($rec))]]
+            : [['Status', pill($rec['status'])], ['Kategori', kat_html($rec['kategori'])], ['Cabang', cabang_html($rec['cabang'])], $regional,
+               ['Kode toko', kode($rec['kode'])], ['PIC', e($rec['pic'])], ['Dibuat oleh', $noc], ['Dibuka', e(tgl_id($riw[0]['waktu'] ?? $rec['tanggal'], isset($riw[0])))]];
+        $info[] = ['Durasi', umur_html($rec)];
+        $info[] = ['Terakhir diubah', count($riw) > 1 ? e(nama_depan($akhir['oleh']) . ', ' . tgl_id($akhir['waktu'])) : 'Belum pernah'];
         if (!berjalan($rec)) {
             $info[] = ['Ditutup oleh', e($rec['ditutup_oleh'] ?: '-')];
             $info[] = ['Tanggal selesai', e(tgl_id($rec['selesai'], false))];
@@ -199,7 +203,7 @@ if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<sp
     <span class="info-label">Toko VSAT</span>
     <b class="no-tiket"><?= e($rec['kode']) ?></b>
     <?= info_dl([['Nama', e($rec['nama'])], ['Cabang', e(cabang_label($rec['cabang'] ?? ''))], ['Regional', REGIONAL[toko_regional_dari($rec)] ?? '-'],
-                 ['Status link', pill($rec['status'])], ['Lama down', $down && $m !== null ? lama_teks($m) : '&ndash;'],
+                 ['SNMP', atau_strip($rec['snmp'] ?? '', 'mono')], ['IP LAN', atau_strip($rec['ip_lan'] ?? '', 'mono')], ['Status link', pill($rec['status'])], ['Lama down', $down && $m !== null ? lama_teks($m) : '&ndash;'],
                  ['Latency', $down ? '&ndash;' : '<span' . ($ms > 800 ? ' class="lat-tinggi"' : '') . '>' . $ms . ' ms</span>'],
                  ['Koordinat', '<a class="koor" href="' . e($peta) . '">' . e($rec['lat'] . ', ' . $rec['lng']) . '</a>'], ['Tiket berjalan di cabang', angka($jalan)]]) ?>
     <div class="u-aksi"><a class="tombol abu kecil" href="<?= e($peta) ?>"><?= ikon('pin') ?>Lihat di map</a></div>

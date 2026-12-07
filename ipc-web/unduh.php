@@ -20,22 +20,28 @@ if ($s === 'log_aktivitas') {
 } elseif (isset($pages[$s]) && $pages[$s]['tipe'] === 'tiket') {
     $p = $pages[$s];
     $judul = $p['judul'];
-    $kolom = ['No. ' . $p['awalan'], 'Cabang', 'Kode Toko', 'PIC', 'Kategori', 'Status', 'NOC (Pembuat)', 'Tanggal Open', 'Tanggal Selesai', 'Durasi',
-              'Ditutup Oleh', 'Terakhir Diubah Oleh', 'Terakhir Diubah', 'Keterangan', 'Riwayat'];
+    $ekor = ['Ditutup Oleh', 'Terakhir Diubah Oleh', 'Terakhir Diubah', 'Keterangan', 'Riwayat'];
+    $kolom = $p['jenis'] === 'CCR'
+        ? array_merge(['No. CCR', 'Tanggal Open', 'Jam Open', 'Kode Toko', 'Nama Toko', 'Cabang', 'SNMP', 'IP LAN', 'Problem', 'No. CO', 'Status',
+                       'Nama EDP', 'Telepon EDP', 'Nama ACL', 'No. ACL', 'NOC', 'Tanggal Selesai', 'Durasi'], $ekor)
+        : array_merge(['No. ' . $p['awalan'], 'Cabang', 'Kode Toko', 'PIC', 'Kategori', 'Status', 'NOC (Pembuat)', 'Tanggal Open', 'Tanggal Selesai', 'Durasi'], $ekor);
     $baris = array_map(function ($r) {
-        return [$r['no'], cabang_label($r['cabang']), $r['kode'], $r['pic'], $r['kategori'], $r['status'],
-                $r['noc'] ?? ($r['oleh'] ?? ''), $r['tanggal'], $r['selesai'], durasi($r),
-                $r['ditutup_oleh'] ?? '', $r['diubah_oleh'] ?? '', $r['diubah_pada'] ?? '', $r['keterangan'] ?? '', riwayat_teks($r)];
+        $ekor = [$r['ditutup_oleh'] ?? '', $r['diubah_oleh'] ?? '', $r['diubah_pada'] ?? '', $r['keterangan'] ?? '', riwayat_teks($r)];
+        $noc = $r['noc'] ?? ($r['oleh'] ?? '');
+        return array_merge($r['jenis'] === 'CCR'
+            ? [$r['no'], $r['tanggal'], $r['jam'], $r['kode'], $r['nama_toko'], cabang_label($r['cabang']), $r['snmp'], $r['ip_lan'], $r['problem'], $r['no_co'],
+               $r['status'], $r['edp'], $r['telepon'], $r['nama_acl'], $r['no_acl'], $noc, $r['selesai'], durasi($r)]
+            : [$r['no'], cabang_label($r['cabang']), $r['kode'], $r['pic'], $r['kategori'], $r['status'], $noc, $r['tanggal'], $r['selesai'], durasi($r)], $ekor);
     }, tiket_filter($p['jenis'], $p['stat']));
 
 } elseif (isset($pages[$s]) && in_array($pages[$s]['tipe'], ['peta', 'tabel_db'], true)) {
     $p = $pages[$s];
     $judul = $p['judul'];
-    $kolom = ['Kode', 'Nama Toko', 'Kode Cabang', 'Nama Cabang', 'Regional', 'Status Link', 'Latency', 'Latitude', 'Longitude'];
+    $kolom = ['Kode', 'Nama Toko', 'Kode Cabang', 'Nama Cabang', 'Regional', 'SNMP', 'IP LAN', 'Status Link', 'Latency', 'Latitude', 'Longitude'];
     $baris = array_map(function ($r) use ($master_cabang, $romawi) {
         $reg = toko_regional_dari($r);
         return [$r['kode'], $r['nama'], $r['cabang'] ?? '', $master_cabang[$r['cabang'] ?? ''][0] ?? '',
-                $romawi[$reg] ?? '', $r['status'], $r['latency'], $r['lat'], $r['lng']];
+                $romawi[$reg] ?? '', $r['snmp'] ?? '', $r['ip_lan'] ?? '', $r['status'], $r['latency'], $r['lat'], $r['lng']];
     }, toko_filter($p['reg']));
 
 } else {

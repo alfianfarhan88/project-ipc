@@ -16,7 +16,9 @@ if ($q === '') {
     $tiket = array_filter($tiket, 'berjalan');
     usort($tiket, function ($a, $b) { return strcmp($a['tanggal'], $b['tanggal']); });
 } else {
-    $tiket = array_filter($tiket, function ($r) use ($q) { return cocok($r['no'] . ' ' . $r['kode'] . ' ' . cabang_label($r['cabang']) . ' ' . $r['pic'], $q); });
+    $tiket = array_filter($tiket, function ($r) use ($q) {
+        return cocok(implode(' ', [$r['no'], $r['kode'], $r['nama_toko'] ?? '', cabang_label($r['cabang']), tiket_pic($r), tiket_masalah($r), $r['no_co'] ?? '']), $q);
+    });
     usort($tiket, function ($a, $b) { return strcmp($b['tanggal'] . $b['no'], $a['tanggal'] . $a['no']); });
 }
 

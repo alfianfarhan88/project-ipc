@@ -23,6 +23,8 @@ function wajib_login() {
 function role() { return strtolower($_SESSION['role'] ?? ''); }
 function bisa_input()  { return in_array(role(), ['admin', 'user'], true); }
 function bisa_kelola() { return role() === 'admin'; }
+// Catatan serah terima boleh dihapus penulisnya sendiri atau admin.
+function boleh_hapus_catatan(array $c) { return bisa_kelola() || (bisa_input() && ($c['user'] ?? '') === ($_SESSION['username'] ?? '')); }
 
 function csrf_token() {
     if (empty($_SESSION['csrf'])) { $_SESSION['csrf'] = bin2hex(random_bytes(16)); }

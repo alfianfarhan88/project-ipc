@@ -211,6 +211,7 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 .catatan-daftar b{font-size:13px}
 .catatan-daftar time{margin-left:6px;color:var(--muted);font-size:12px}
 .catatan-daftar p{margin:3px 0 0;color:var(--ink-2);font-size:13px}
+.catatan-daftar .ikon-tombol{flex:none;width:28px;height:28px;margin:-4px -6px 0 auto}
 .catatan-tulis{padding:12px 18px 16px;border-top:1px solid var(--border)}
 .catatan-tulis textarea{display:block;width:100%;min-height:62px;padding:9px 12px;border:1px solid var(--border-2);border-radius:10px;background:var(--surface);color:var(--ink);font:13px/1.5 var(--sans);resize:vertical}
 .catatan-tulis textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
@@ -398,6 +399,7 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 .form-tata{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
 .form-isi section{padding:22px 24px;border-bottom:1px solid var(--border)}
 .form-isi h2{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:14.5px;font-weight:700}
+.form-isi section>.bantuan{margin:12px 0 0}
 .form-isi h2 span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-wash);color:var(--accent);font-size:12px}
 .tumpuk{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}

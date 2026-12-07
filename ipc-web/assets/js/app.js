@@ -8,8 +8,8 @@ function p2(n) { return (n < 10 ? '0' : '') + n; }
 function fmt(n) { return Number(n).toLocaleString('id-ID'); }
 function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function ikon(n) { return '<svg class="ikon" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
-var STATUS = ['Open', 'Inprogress', 'Waiting Approval', 'Resolved', 'Cancel'];
-var KLS = { 'Open': 'open', 'Inprogress': 'inprogress', 'Waiting Approval': 'waiting', 'Resolved': 'resolved', 'Cancel': 'cancel' };
+var STATUS = { CCR: ['Open', 'Close'], CO: ['Open', 'Inprogress', 'Waiting Approval', 'Resolved', 'Cancel'] };   // sama dengan includes/data.php
+var KLS = { 'Open': 'open', 'Inprogress': 'inprogress', 'Waiting Approval': 'waiting', 'Resolved': 'resolved', 'Close': 'resolved', 'Cancel': 'cancel' };
 function pill(s) { return '<span class="pill s-' + KLS[s] + '">' + esc(s) + '</span>'; }
 // Halaman ini beserta saringannya, untuk kembali sesudah simpan/hapus (diperiksa lagi oleh halaman_aman di server).
 function halamanIni() { return location.pathname.split('/').pop() + location.search; }
@@ -59,15 +59,22 @@ muatTiket();
 document.addEventListener('segar', muatTiket);
 function kat(k) { return '<span class="kat">' + ikon(k === 'VSAT Down' ? 'wifi-off' : 'signal') + esc(k.replace('VSAT ', '')) + '</span>'; }
 function kode(k) { return '<span class="kode">' + esc(k) + '</span>'; }
+// Isi kosong ditampilkan sebagai tanda strip (sama dengan atau_strip di PHP).
+function strip(v, kls) { return v ? '<span class="' + (kls || '') + '">' + esc(v) + '</span>' : '<span class="redup">&ndash;</span>'; }
+function kontak(nama, no) { return nama || no ? esc(nama || '-') + (no ? ' <small class="redup mono">' + esc(no) + '</small>' : '') : strip(''); }
 var dAktif = null;
 function isiDetail(t) {
   $('#d-jenis').textContent = 'Tiket ' + t.jenis;
   $('#d-no').textContent = t.no;
   $('#d-pill').innerHTML = pill(t.status);
-  $('#d-info').innerHTML = [['Cabang', kode(t.cab) + ' ' + esc(t.nama)], ['Kode toko', kode(t.kode)], ['PIC', esc(t.pic)], ['Kategori', kat(t.kat)], ['NOC', esc(t.noc)],
-    ['Dibuka', esc(t.dibuka)], ['Durasi', '<span class="umur ' + t.umur + '">' + t.hari + ' hari</span>'], ['Jenis', t.jenis]]
+  var cabang = ['Cabang', kode(t.cab) + ' ' + esc(t.nama)], umur = ['Durasi', '<span class="umur ' + t.umur + '">' + t.hari + ' hari</span>'];
+  $('#d-info').innerHTML = (t.jenis === 'CCR'
+    ? [['Toko', kode(t.kode) + ' ' + esc(t.toko)], cabang, ['Problem', '<b>' + esc(t.masalah) + '</b>'], ['No. CO', strip(t.co, 'mono')],
+       ['SNMP', strip(t.snmp, 'mono')], ['IP LAN', strip(t.ip, 'mono')], ['EDP', kontak(t.edp, t.telp)], ['ACL', kontak(t.pic, t.acl_no)],
+       ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]]
+    : [cabang, ['Kode toko', kode(t.kode)], ['PIC', esc(t.pic)], ['Kategori', kat(t.kat)], ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]])
     .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
-  if ($('#d-status')) $('#d-status').innerHTML = STATUS.map(function (s) { return '<button type="button" class="s-' + KLS[s] + '" aria-pressed="' + (s === t.status) + '" data-st="' + s + '">' + s + '</button>'; }).join('');
+  if ($('#d-status')) $('#d-status').innerHTML = STATUS[t.jenis].map(function (s) { return '<button type="button" class="s-' + KLS[s] + '" aria-pressed="' + (s === t.status) + '" data-st="' + s + '">' + s + '</button>'; }).join('');
   $('#d-ket').textContent = t.ket || '-';
   $('#d-riwayat').innerHTML = t.riwayat.slice().reverse().map(function (r) { return '<li><b>' + esc(r.a) + '</b><small>' + esc(r.o) + ' &middot; ' + esc(r.w) + '</small></li>'; }).join('');
   $('#d-peta').href = 'map_vsat_toko_ipc.php?q=' + encodeURIComponent('IPC ' + t.nama);
@@ -85,12 +92,18 @@ if ($('#d-status')) $('#d-status').onclick = function (e) {
   konfirmasiStatus(t, baru, function () {
     var f = $('#form-status');
     f.action = 'ubah.php?t=tiket&id=' + encodeURIComponent(t.id) + '&kembali=' + encodeURIComponent(halamanIni());
-    isiForm(f, { cabang: t.cab, kode: t.kode, pic: t.pic, kategori: t.kat, status: baru, keterangan: t.ket });
+    // Semua isian form ubah dikirim ulang apa adanya, hanya status yang diganti.
+    var h = '';
+    for (var k in t.isi) h += '<input type="hidden" name="' + esc(k) + '" value="' + esc(k === 'status' ? baru : t.isi[k]) + '">';
+    $('[data-isian]', f).innerHTML = h;
     f.submit();
   });
 };
 function salinTiket(t) {
-  var teks = '*' + t.jenis + ' ' + t.no + '*\nStatus: ' + t.status + '\nCabang: ' + t.cab + ' - ' + t.nama + '\nKode toko: ' + t.kode + '\nKategori: ' + t.kat + '\nPIC: ' + t.pic + '\nDurasi: ' + t.hari + ' hari\nNOC: ' + t.noc;
+  var teks = '*' + t.jenis + ' ' + t.no + '*\nStatus: ' + t.status + (t.jenis === 'CCR'
+    ? '\nToko: ' + t.kode + ' - ' + t.toko + '\nCabang: ' + t.cab + ' - ' + t.nama + '\nProblem: ' + t.masalah + (t.co ? '\nNo. CO: ' + t.co : '')
+      + '\nDibuka: ' + t.dibuka + (t.pic ? '\nACL: ' + t.pic + (t.acl_no ? ' (' + t.acl_no + ')' : '') : '')
+    : '\nCabang: ' + t.cab + ' - ' + t.nama + '\nKode toko: ' + t.kode + '\nKategori: ' + t.kat + '\nPIC: ' + t.pic) + '\nDurasi: ' + t.hari + ' hari\nNOC: ' + t.noc;
   (navigator.clipboard ? navigator.clipboard.writeText(teks) : Promise.reject()).then(
     function () { toast('Ringkasan disalin', 'Siap ditempel ke WhatsApp atau email.', 'info'); },
     function () { toast('Gagal menyalin', 'Peramban menolak akses clipboard. Coba lagi.', 'gagal'); });
@@ -171,6 +184,14 @@ if ($('#catatan-form')) {
   };
   $('#catatan-isi').oninput = function () { $('#catatan-galat').textContent = ''; };
 }
+// Hapus catatan: konfirmasi lalu kirim lewat form catatan (catatan.php memeriksa lagi penulis/admin).
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-hapus-catatan]'), li = b && b.closest('li'); if (!li) return;
+  konfirmasi({ bahaya: 1, judul: 'Hapus catatan?', isi: 'Catatan yang dihapus tidak bisa dikembalikan.',
+    ubah: '<b>' + esc($('b', li).textContent) + '</b><span class="redup">' + esc($('p', li).textContent.slice(0, 80)) + '</span>', ya: 'Ya, hapus', lanjut: function () {
+      var f = $('#catatan-form'); isiForm(f, { hapus: b.dataset.hapusCatatan, kembali: halamanIni() }); f.submit();
+    } });
+});
 gambarCatatan();
 document.addEventListener('segar', gambarCatatan);
 

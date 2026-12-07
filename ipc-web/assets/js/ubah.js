@@ -12,6 +12,7 @@ uForm.addEventListener('submit', function (e) {
     if (el.required && !v) pesan = 'Wajib diisi.';
     else if (el.name === 'latency' && !/^\d+$/.test(v)) pesan = 'Harus berupa angka.';
     else if (el.name === 'koordinat' && !koorBenar(v)) pesan = 'Tulis sebagai "lat, lng", contoh: -7.2575, 112.7521.';
+    else if (v && el.pattern && !new RegExp('^(?:' + el.pattern + ')$').test(v)) pesan = el.title;   // isian IP (SNMP, IP LAN)
     g.textContent = pesan; g.hidden = !pesan;
     if (pesan) { el.setAttribute('aria-invalid', 'true'); salah = salah || el; } else el.removeAttribute('aria-invalid');
   });

@@ -9,6 +9,8 @@ $galat = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $u = trim($_POST['username'] ?? '');
     $s = $_POST['password'] ?? '';
+    // Username tidak membedakan huruf besar/kecil ("noval" = "Noval"); sesi tetap memakai nama akun aslinya.
+    foreach (array_keys($AKUN) as $k) { if (strcasecmp($k, $u) === 0) { $u = $k; break; } }
     if (isset($AKUN[$u]) && hash_equals($AKUN[$u]['sandi'], $s)) {
         session_regenerate_id(true);
         $_SESSION['login'] = true;

@@ -100,12 +100,46 @@ function daftar_tiket($kode, array $status, $n = 8, $kat = null) {
     return $hasil;
 }
 
-$status_ccr = ['Open', 'Inprogress', 'Resolved'];
+$status_ccr = ['Open', 'Close'];
 $status_co  = ['Open', 'Inprogress', 'Waiting Approval', 'Resolved'];
 
-// $jenis: 'CCR' atau 'CO'. PIC diketik bebas (ada saran dari nama yang pernah dipakai).
+/*
+ * ISIAN FORM: [label, nama, jenis, opsi]. jenis: text, number, select, pilihan (kartu), textarea, teks_saran (opsi = saran),
+ * ip, date, time, koordinat. Kunci tambahan: 'opsional' => true (boleh kosong), 'contoh' (placeholder), 'penuh' (selebar form).
+ */
+const PROBLEM_SARAN = ['VSAT DOWN', 'SQF 0', 'SQF 15', 'TXCODE 13', 'TOKO RENOV'];
+
+// Isian tiket CCR (form input dan ubah). Nama toko, cabang, SNMP, dan IP LAN diisi otomatis dari kode toko (assets/js/ccr.js).
+function field_ccr() {
+    return [
+        ['Kode toko', 'kode', 'text', 'contoh' => 'F79U'],
+        ['Nama toko', 'nama_toko', 'text', 'contoh' => 'Randu Belatung'],
+        ['Cabang', 'cabang', 'select', cabang_opsi(), 'penuh' => true],
+        ['SNMP', 'snmp', 'ip', 'opsional' => true, 'contoh' => 'Contoh 10.148.7.2'],
+        ['IP LAN', 'ip_lan', 'ip', 'opsional' => true, 'contoh' => 'Contoh 10.148.7.1'],
+        ['Problem', 'problem', 'teks_saran', PROBLEM_SARAN, 'contoh' => 'Pilih atau ketik, contoh VSAT DOWN'],
+        ['No. CO', 'no_co', 'text', 'opsional' => true, 'contoh' => 'Contoh 26K0318208'],
+        ['Tanggal open', 'tanggal', 'date'],
+        ['Jam open', 'jam', 'time'],
+        ['Status', 'status', 'pilihan', ['Open', 'Close']],
+        ['Keterangan', 'keterangan', 'textarea', 'contoh' => 'Gejala, hasil cek awal, atau tindakan yang sudah dilakukan'],
+        ['Nama EDP', 'edp', 'text', 'opsional' => true, 'contoh' => 'Nama EDP toko'],
+        ['Telepon EDP', 'telepon', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
+        ['Nama ACL', 'nama_acl', 'text', 'opsional' => true, 'contoh' => 'Nama teknisi ACL'],
+        ['No. ACL', 'no_acl', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
+    ];
+}
+// Bagian form CCR (input dan ubah): [judul, nama isian, teks bantuan].
+const BAGIAN_CCR = [
+    ['Lokasi toko', ['kode', 'nama_toko', 'cabang', 'snmp', 'ip_lan'], 'Ketik kode toko: nama toko, cabang, SNMP, dan IP LAN terisi otomatis bila tokonya ada di DB Map VSAT.'],
+    ['Detail masalah', ['problem', 'no_co', 'tanggal', 'jam', 'status', 'keterangan'], ''],
+    ['Kontak', ['edp', 'telepon', 'nama_acl', 'no_acl'], ''],
+];
+
+// $jenis: 'CCR' atau 'CO'. PIC CO diketik bebas (ada saran dari nama yang pernah dipakai).
 function field_tiket($jenis, $dengan_status = false) {
     global $kategori, $kategori_co;
+    if ($jenis === 'CCR') return field_ccr();
     $f = [
         ['Cabang', 'cabang', 'select', cabang_opsi()],
         ['Kode toko', 'kode', 'text'],
@@ -128,6 +162,8 @@ function field_toko() {
         ['Status link', 'status', 'select', ['Up', 'Down']],
         ['Latency (ms)', 'latency', 'number'],
         ['Koordinat (lat, lng)', 'koordinat', 'koordinat'],
+        ['SNMP', 'snmp', 'ip', 'opsional' => true, 'contoh' => 'Contoh 10.148.7.2'],
+        ['IP LAN', 'ip_lan', 'ip', 'opsional' => true, 'contoh' => 'Contoh 10.148.7.1'],
     ];
 }
 
@@ -137,8 +173,8 @@ $pages = [
     'open_new_co'  => ['judul' => 'Input CO Baru', 'deskripsi' => 'Catat change order baru. Nomor tiket dibuat otomatis saat disimpan.', 'tipe' => 'form', 'jenis' => 'CO', 'sesudah' => 'monitor_co.php',
                        'field' => field_tiket('CO'), 'tombol' => 'Simpan CO'],
 
-    'problem_vsat_open'  => ['judul' => 'Problem VSAT Open', 'deskripsi' => 'Tiket CCR yang masih Open dan Inprogress.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => ['Open', 'Inprogress']],
-    'problem_vsat_close' => ['judul' => 'Problem VSAT Close', 'deskripsi' => 'Tiket CCR yang sudah Resolved.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => ['Resolved']],
+    'problem_vsat_open'  => ['judul' => 'Problem VSAT Open', 'deskripsi' => 'Tiket CCR yang masih Open.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => ['Open']],
+    'problem_vsat_close' => ['judul' => 'Problem VSAT Close', 'deskripsi' => 'Tiket CCR yang sudah Close.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => ['Close']],
     'report_remote'      => ['judul' => 'Report Remote', 'deskripsi' => 'Seluruh tiket CCR beserta status dan durasinya.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'stat' => $status_ccr],
     'mon_ccr_xpoll'      => ['judul' => 'Monitoring CCR Xpoll', 'deskripsi' => 'Pemantauan tiket CCR lintas status.', 'tipe' => 'tiket', 'jenis' => 'CCR', 'awalan' => 'CCR', 'input' => 'open_new_ccr.php', 'stat' => $status_ccr],
 

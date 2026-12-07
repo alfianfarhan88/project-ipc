@@ -22,7 +22,7 @@ function seed_awal($nama) {
             $baris = [];
             foreach (daftar_tiket($kode, $status, $n, $jenis === 'CO' ? $kategori_co : null) as $i => $b) {
                 $tgl = date('Y-m-d', strtotime('-' . ($i * 3 + 1) . ' days'));
-                $tutup = in_array($b[5], ['Resolved', 'Cancel'], true);
+                $tutup = in_array($b[5], ['Resolved', 'Cancel', 'Close'], true);
                 $sel = date('Y-m-d', strtotime("$tgl +" . (2 + $i % 4) . ' days'));
                 $pembuat = $i % 2 ? 'Noval Misbakhus Sururi' : 'Amar Habib Ramadhani';
                 $riw = [['waktu' => "$tgl 08:00:00", 'oleh' => $pembuat, 'aksi' => 'Tiket dibuat']];
@@ -67,12 +67,25 @@ function store_tulis($nama, array $data) {
 function store_baca($nama) {
     $file = DIR_DATA . "/$nama.json";
     if (!is_file($file)) {
-        $awal = seed_awal($nama);
-        if (!store_tulis($nama, $awal)) { return $awal; }
-        return $awal;
+        $isi = seed_awal($nama);
+        store_tulis($nama, $isi);
+    } else {
+        $isi = json_decode((string)file_get_contents($file), true);
+        if (!is_array($isi)) return [];
     }
-    $isi = json_decode((string)file_get_contents($file), true);
-    return is_array($isi) ? $isi : [];
+    return $nama === 'tiket' ? array_map('tiket_normal', $isi) : $isi;
+}
+
+// Tiket CCR versi lama (status Inprogress/Resolved, kategori, PIC) -> isian CCR sekarang: status Open/Close, problem, nama ACL.
+// shortcut: disesuaikan setiap dibaca dan tersimpan sendiri saat ada tiket yang disimpan; hapus setelah data pindah ke database.
+function tiket_normal(array $r) {
+    if (($r['jenis'] ?? '') !== 'CCR' || isset($r['problem'])) return $r;
+    $r['status'] = in_array($r['status'] ?? '', ['Resolved', 'Cancel', 'Close'], true) ? 'Close' : 'Open';
+    $r['problem'] = mb_strtoupper($r['kategori'] ?? '');
+    $r['nama_acl'] = $r['pic'] ?? '';
+    $r['jam'] = substr($r['riwayat'][0]['waktu'] ?? '', 11, 5) ?: '00:00';
+    unset($r['kategori'], $r['pic']);
+    return $r + ['nama_toko' => '', 'snmp' => '', 'ip_lan' => '', 'no_co' => '', 'edp' => '', 'telepon' => '', 'no_acl' => ''];
 }
 
 function cari_data($nama, $id) {
@@ -103,7 +116,7 @@ function tiket_filter($jenis, array $status = []) {
         return $x['jenis'] === $jenis && (!$status || in_array($x['status'], $status, true));
     });
     usort($d, function ($a, $b) {
-        return strcmp($b['tanggal'] . $b['no'], $a['tanggal'] . $a['no']);
+        return strcmp($b['tanggal'] . ($b['jam'] ?? '') . $b['no'], $a['tanggal'] . ($a['jam'] ?? '') . $a['no']);
     });
     return $d;
 }
@@ -161,8 +174,8 @@ function durasi($r) {
     return ($d->y * 12 + $d->m) . ' bulan, ' . $d->d . ' hari';
 }
 
-// Tiket yang belum Resolved/Cancel.
-function berjalan(array $r) { return !in_array($r['status'], ['Resolved', 'Cancel'], true); }
+// Tiket yang belum selesai: CO belum Resolved/Cancel, CCR belum Close.
+function berjalan(array $r) { return !in_array($r['status'], ['Resolved', 'Cancel', 'Close'], true); }
 
 // Lama tiket dalam hari: dari tanggal dibuka sampai selesai (atau hari ini kalau masih berjalan).
 function umur_hari(array $r) {
@@ -216,6 +229,12 @@ function toko_lengkapi($r) {
 // Regional mengikuti region cabang. $reg = 0 berarti semua regional.
 function toko_regional_dari($r) {
     return region_cabang($r['cabang'] ?? '') ?: (int)($r['regional'] ?? 0);
+}
+
+// Satu toko menurut kode (huruf besar/kecil sama), atau null. Dipakai isi otomatis form CCR (toko_cari.php).
+function toko_kode($kode) {
+    foreach (store_baca('toko') as $t) { if (strcasecmp($t['kode'], $kode) === 0) return $t; }
+    return null;
 }
 
 function toko_filter($reg = 0) {

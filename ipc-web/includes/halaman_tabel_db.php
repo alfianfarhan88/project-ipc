@@ -3,7 +3,9 @@
  * Halaman DB toko (db_map_vsat_ipc.php = semua regional, db_vsat_regional_N.php; $pages tipe 'tabel_db'). Dipanggil render.php dengan $p.
  * Saringan GET: status (Up/Down), q, urut, per, hal (includes/tabel.php). Ubah, hapus, tambah toko khusus admin.
  */
-$cocok = tabel_cari(toko_filter($p['reg']), function ($r) { return $r['kode'] . ' ' . $r['nama'] . ' ' . cabang_label($r['cabang'] ?? ''); });
+$cocok = tabel_cari(toko_filter($p['reg']), function ($r) {
+    return implode(' ', [$r['kode'], $r['nama'], cabang_label($r['cabang'] ?? ''), $r['snmp'] ?? '', $r['ip_lan'] ?? '']);
+});
 $nd = count(array_filter($cocok, function ($r) { return $r['status'] === 'Down'; }));
 $st = in_array($_GET['status'] ?? '', ['Up', 'Down'], true) ? $_GET['status'] : '';
 $isi = $st === '' ? $cocok : array_filter($cocok, function ($r) use ($st) { return $r['status'] === $st; });
@@ -33,7 +35,7 @@ $saring = '<input type="hidden" name="status" value="' . e($st) . '">'
     . chip('status', 'Down', 'Down', $nd, $st === 'Down', 'Down');
 $baris = '';
 foreach ($h['isi'] as $r) $baris .= baris_toko($r);
-$kolom = ['Kode', 'Nama toko', 'Cabang', 'Status link', 'Latency', 'Koordinat'];
+$kolom = ['Kode', 'Nama toko', 'Cabang', 'SNMP', 'IP LAN', 'Status link', 'Latency', 'Koordinat'];
 if (bisa_kelola()) $kolom[] = 'Aksi';
 if (!$h['jml']) $baris = baris_kosong(count($kolom), 'Coba kata kunci lain atau pilih status Semua.');
 
