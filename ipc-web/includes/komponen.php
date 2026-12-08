@@ -139,9 +139,9 @@ function kat_html($k) { return '<span class="kat">' . ikon($k === 'VSAT Down' ? 
 // Isi kosong ditampilkan sebagai tanda strip.
 function atau_strip($v, $kelas = '') { return $v !== '' && $v !== null ? '<span class="' . $kelas . '">' . e($v) . '</span>' : '<span class="redup">&ndash;</span>'; }
 
-// Masalah dan orang lapangan tiket: CCR = Problem dan Nama ACL, CO = Kategori dan PIC.
+// Masalah dan orang lapangan tiket: CCR = Problem dan EDP/Teknisi, CO = Kategori dan PIC.
 function tiket_masalah(array $r) { return $r['problem'] ?? str_replace('VSAT ', '', $r['kategori'] ?? ''); }
-function tiket_pic(array $r) { return $r['nama_acl'] ?? ($r['pic'] ?? ''); }
+function tiket_pic(array $r) { return $r['edp'] ?? ($r['pic'] ?? ''); }
 // Waktu tiket dibuka: CCR punya jam open, CO hanya tanggal.
 function tiket_dibuka(array $r, $tahun = true) { return tgl_id($r['tanggal'] . (!empty($r['jam']) ? ' ' . $r['jam'] : ''), !empty($r['jam']), $tahun); }
 
@@ -224,11 +224,15 @@ function tiket_json(array $r) {
         'kat' => $r['kategori'] ?? '', 'masalah' => tiket_masalah($r), 'noc' => $r['noc'] ?? ($r['oleh'] ?? '-'), 'dibuka' => tiket_dibuka($r),
         // Khusus CCR (kosong untuk CO).
         'toko' => $r['nama_toko'] ?? '', 'snmp' => $r['snmp'] ?? '', 'ip' => $r['ip_lan'] ?? '', 'co' => $r['no_co'] ?? '',
-        'acl_no' => $r['no_acl'] ?? '', 'edp' => $r['edp'] ?? '', 'telp' => $r['telepon'] ?? '', 'esk' => $r['escalation'] ?? '',
+        'edp' => $r['edp'] ?? '', 'telp' => $r['telepon'] ?? '', 'esk' => $r['escalation'] ?? '',
         'hari' => umur_hari($r), 'umur' => kelas_umur($r), 'ket' => $r['keterangan'] ?? '',
         'riwayat' => array_map(function ($h) {
             return ['w' => tgl_id($h['waktu']), 'o' => $h['oleh'], 'a' => str_replace(' -> ', ' → ', $h['aksi'])];
         }, $r['riwayat'] ?? []),
+        // Action taken CCR (aksi.php), urut waktu seperti tabel di ubah.php.
+        'aksi' => array_map(function ($a) {
+            return ['w' => tgl_id($a['tanggal'] . ' ' . $a['jam']), 'o' => $a['noc'] ?? '', 'a' => $a['aksi'], 'e' => $a['esc'] ?? ''];
+        }, $r['aksi'] ?? []),
         // Semua isian form ubah (nama => nilai), dikirim ulang oleh "ubah status cepat" di laci detail.
         'isi' => array_merge(array_fill_keys($isian[$r['jenis']], ''), array_intersect_key($r, array_flip($isian[$r['jenis']]))),
     ];
@@ -311,7 +315,8 @@ function cetak_field($f, $nilai = '', $contoh = '') {
         echo '<input id="' . $nama . '" name="' . $nama . '" type="text" inputmode="decimal" pattern="(\d{1,3}\.){3}\d{1,3}" title="Tulis alamat IP, contoh 10.148.7.2."'
            . $ph . ' value="' . e($nilai) . '"' . $wajib . '>';
     } else {
-        echo '<input id="' . $nama . '" name="' . $nama . '" type="' . $jenis . '"' . ($jenis === 'number' ? ' min="0"' : '') . $ph . ' value="' . e($nilai) . '"' . $wajib . '>';
+        echo '<input id="' . $nama . '" name="' . $nama . '" type="' . $jenis . '"' . ($jenis === 'number' ? ' min="0"' : '') . (isset($f['maks']) ? ' maxlength="' . $f['maks'] . '"' : '')
+           . $ph . ' value="' . e($nilai) . '"' . $wajib . '>';
     }
     echo '<span class="galat" id="' . $nama . '-galat" role="alert" hidden></span></div>';
 }
@@ -343,7 +348,7 @@ function ambil_input(array $fields, &$galat) {
     $galat = '';
     foreach ($fields as $f) {
         $v = trim((string)($_POST[$f[1]] ?? ''));
-        $v = mb_substr($v, 0, $f[2] === 'textarea' ? 1000 : 100);
+        $v = mb_substr($v, 0, $f['maks'] ?? ($f[2] === 'textarea' ? 1000 : 100));
         if (!empty($f['kapital'])) $v = mb_strtoupper($v);
         if ($v === '') {
             if ($f[2] !== 'textarea' && empty($f['opsional'])) $galat = 'Kolom "' . $f[0] . '" wajib diisi.';

@@ -6,6 +6,9 @@ function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return (el || document).querySelectorAll(s); }
 function p2(n) { return (n < 10 ? '0' : '') + n; }
 function fmt(n) { return Number(n).toLocaleString('id-ID'); }
+// Jam dan tanggal di layar selalu WIB seperti server (includes/config.php), apa pun zona waktu komputer pengguna.
+var JAM = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+var TGL = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });   // = tanggal_id() di PHP
 function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function ikon(n) { return '<svg class="ikon" aria-hidden="true"><use href="#' + n + '"/></svg>'; }
 var STATUS = { CCR: ['Open', 'Close'], CO: ['Open', 'Inprogress', 'Waiting Approval', 'Resolved', 'Cancel'] };   // sama dengan includes/data.php
@@ -70,12 +73,16 @@ function isiDetail(t) {
   var cabang = ['Cabang', kode(t.cab) + ' ' + esc(t.nama)], umur = ['Durasi', '<span class="umur ' + t.umur + '">' + t.hari + ' hari</span>'];
   $('#d-info').innerHTML = (t.jenis === 'CCR'
     ? [['Toko', kode(t.kode) + ' ' + esc(t.toko)], cabang, ['Problem', '<b>' + esc(t.masalah) + '</b>'], ['No. CO', strip(t.co, 'mono')],
-       ['SNMP', strip(t.snmp, 'mono')], ['IP LAN', strip(t.ip, 'mono')], ['EDP', kontak(t.edp, t.telp)], ['ACL', kontak(t.pic, t.acl_no)],
+       ['SNMP', strip(t.snmp, 'mono')], ['IP LAN', strip(t.ip, 'mono')], ['EDP/Teknisi', kontak(t.edp, t.telp)],
        ['Escalation', strip(t.esk)], ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]]
     : [cabang, ['Kode toko', kode(t.kode)], ['PIC', esc(t.pic)], ['Kategori', kat(t.kat)], ['NOC', esc(t.noc)], ['Dibuka', esc(t.dibuka)], umur, ['Jenis', t.jenis]])
     .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
   if ($('#d-status')) $('#d-status').innerHTML = STATUS[t.jenis].map(function (s) { return '<button type="button" class="s-' + KLS[s] + '" aria-pressed="' + (s === t.status) + '" data-st="' + s + '">' + s + '</button>'; }).join('');
   $('#d-ket').textContent = t.ket || '-';
+  $('#d-aksi-bagian').hidden = t.jenis !== 'CCR'; $('#d-riwayat-bagian').hidden = t.jenis === 'CCR';   // CCR: Action taken menggantikan Riwayat
+  $('#d-aksi').innerHTML = t.aksi.length
+    ? '<ol class="garis-waktu">' + t.aksi.map(function (a) { return '<li><b>' + esc(a.a) + '</b><small>' + esc(a.o) + ' &middot; ' + esc(a.w) + (a.e ? ' &middot; Esc ' + esc(a.e) : '') + '</small></li>'; }).join('') + '</ol>'
+    : '<p class="redup">Belum ada action taken.</p>';
   $('#d-riwayat').innerHTML = t.riwayat.slice().reverse().map(function (r) { return '<li><b>' + esc(r.a) + '</b><small>' + esc(r.o) + ' &middot; ' + esc(r.w) + '</small></li>'; }).join('');
   $('#d-peta').href = 'map_vsat_toko_ipc.php?q=' + encodeURIComponent('IPC ' + t.nama);
   if ($('#d-ubah')) $('#d-ubah').href = 'ubah.php?t=tiket&id=' + encodeURIComponent(t.id) + '&kembali=' + encodeURIComponent(halamanIni());
@@ -102,7 +109,7 @@ if ($('#d-status')) $('#d-status').onclick = function (e) {
 function salinTiket(t) {
   var teks = '*' + t.jenis + ' ' + t.no + '*\nStatus: ' + t.status + (t.jenis === 'CCR'
     ? '\nToko: ' + t.kode + ' - ' + t.toko + '\nCabang: ' + t.cab + ' - ' + t.nama + '\nProblem: ' + t.masalah + (t.co ? '\nNo. CO: ' + t.co : '')
-      + '\nDibuka: ' + t.dibuka + (t.pic ? '\nACL: ' + t.pic + (t.acl_no ? ' (' + t.acl_no + ')' : '') : '')
+      + '\nDibuka: ' + t.dibuka + (t.edp ? '\nEDP/Teknisi: ' + t.edp + (t.telp ? ' (' + t.telp + ')' : '') : '')
     : '\nCabang: ' + t.cab + ' - ' + t.nama + '\nKode toko: ' + t.kode + '\nKategori: ' + t.kat + '\nPIC: ' + t.pic) + '\nDurasi: ' + t.hari + ' hari\nNOC: ' + t.noc;
   (navigator.clipboard ? navigator.clipboard.writeText(teks) : Promise.reject()).then(
     function () { toast('Ringkasan disalin', 'Siap ditempel ke WhatsApp atau email.', 'info'); },
@@ -197,7 +204,7 @@ document.addEventListener('segar', gambarCatatan);
 
 // ---------- segarkan: ambil ulang halaman, ganti isi bagian [data-segar] (id sama) ----------
 // Dipakai auto refresh dan tabel. Fokus, dialog yang terbuka, dan layar penuh (mode monitor) tidak terganggu.
-function tandaiDiperbarui() { var d = new Date(), t = p2(d.getHours()) + ':' + p2(d.getMinutes()); $$('#diperbarui,#m-diperbarui').forEach(function (el) { el.textContent = t; }); }
+function tandaiDiperbarui() { var t = JAM.format(new Date()).slice(0, 5); $$('#diperbarui,#m-diperbarui').forEach(function (el) { el.textContent = t; }); }
 function segarkan(url) {
   return fetch(url || location.href).then(function (r) {
     if (/login\.php/.test(r.url)) { location.href = r.url; throw new Error('sesi habis'); }
@@ -282,11 +289,26 @@ document.addEventListener('keydown', function (e) {
   else if (e.key === '/' && $('#cari') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#cari').focus(); }
 });
 
+// ---------- logout otomatis ----------
+// Keluar sesudah APP.diam detik tanpa gerak mouse, ketik, atau sentuh di semua tab (waktu terakhir di localStorage), lalu login.php
+// memberi pengumuman. APP.diam = 0: akun monitor, keluar manual. Server ikut menghitung diam (sudah_login di includes/auth.php),
+// jadi selama pengguna aktif tanpa pindah halaman ia dikabari lewat sesi.php paling lama tiap 5 menit.
+var DIAM = APP.diam * 1000, tAktif = 0, tKabar = Date.now();
+function catatAktif() {
+  var n = Date.now(); if (n - tAktif < 5000) return;   // cukup tiap 5 detik
+  tAktif = n; localStorage.setItem('aktif', n);
+  if (n - tKabar > 300000) { tKabar = n; fetch('sesi.php').then(function (r) { if (r.status === 401) location.href = 'login.php'; }); }
+}
+function cekDiam() { if (DIAM && Date.now() - (+localStorage.getItem('aktif') || 0) > DIAM) { DIAM = 0; location.href = 'logout.php?diam=1'; } }
+if (DIAM) { catatAktif(); ['pointermove', 'pointerdown', 'keydown', 'wheel'].forEach(function (ev) { addEventListener(ev, catatAktif, { passive: true }); }); }
+
 // ---------- mulai ----------
 setTema(document.documentElement.dataset.tema === 'gelap');
 setAuto(localStorage.getItem('auto') === '1');
 tandaiDiperbarui();
 setInterval(function () {
-  var d = new Date(), t = p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  var d = new Date(), t = JAM.format(d), h = TGL.format(d);
   $$('#jam,#m-jam').forEach(function (el) { el.textContent = t; });
+  $$('#tanggal,#m-tanggal').forEach(function (el) { el.textContent = h; });   // ikut berganti lewat tengah malam tanpa muat ulang
+  cekDiam();
 }, 1000);

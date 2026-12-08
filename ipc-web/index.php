@@ -28,6 +28,7 @@ $kartu = [
         'Open' => 'list_co.php?status=Open', 'Inprogress' => 'list_co.php?status=Inprogress', 'Waiting Approval' => 'list_co.php?status=Waiting+Approval',
         'Resolved' => 'co_vsat_closed.php', 'Cancel' => 'co_vsat_cancel.php']],
 ];
+$tren = tren_harian();   // [jenis => [masuk per hari, selesai per hari]], indeks 364 = hari ini; dipakai kartu dan grafik tren
 $warna = ['Open' => 'open', 'Inprogress' => 'progress', 'Waiting Approval' => 'waiting', 'Resolved' => 'resolved', 'Close' => 'resolved', 'Cancel' => 'cancel'];
 
 /* ---------- toko ---------- */
@@ -67,7 +68,7 @@ require __DIR__ . '/includes/layout_top.php';
   <div class="panel monitor-bar khusus-monitor">
     <span class="merek-logo"><img src="assets/img/logo-ipc.jpeg" alt="IPC"></span>
     <div><h1>Monitoring VSAT IPC</h1><p><span class="live">Live</span> &middot; diperbarui <span class="mono" id="m-diperbarui"><?= date('H:i') ?></span> &middot; refresh otomatis <span class="mono" id="m-sisa">1:00</span></p></div>
-    <div class="monitor-jam"><b id="m-jam"><?= date('H:i:s') ?></b><small><?= tanggal_id() ?></small></div>
+    <div class="monitor-jam"><b id="m-jam"><?= date('H:i:s') ?></b><small id="m-tanggal"><?= tanggal_id() ?></small></div>
     <button class="tombol abu" type="button" id="keluar-monitor"><?= ikon('shrink') ?>Keluar<kbd>Esc</kbd></button>
   </div>
 
@@ -95,6 +96,7 @@ require __DIR__ . '/includes/layout_top.php';
         <li<?= $s === 'Cancel' ? ' class="pisah"' : '' ?>><a class="s-<?= kelas_status($s) ?>" href="<?= e($url) ?>"><span><?= $s ?></span><b><?= angka($n[$j][$s] ?? 0) ?></b><?= ikon('kanan') ?></a></li>
         <?php endforeach; ?>
       </ul>
+      <p class="masuk-harian"><span>Masuk hari ini</span><b><?= angka($tren[$j][0][364]) ?></b><small>kemarin <?= angka($tren[$j][0][363]) ?></small></p>
     </div>
     <?php endforeach; ?>
     <div class="panel kartu-gelap muncul" style="--i:3" id="kartu-toko" data-segar>
@@ -180,5 +182,5 @@ require __DIR__ . '/includes/layout_top.php';
 </div>
 <?php
 data_json('data-tiket', array_map('tiket_json', array_merge($perhatian, $terbaru)));
-data_json('data-tren', ['hariIni' => date('Y-m-d')] + tren_harian());
+data_json('data-tren', ['hariIni' => date('Y-m-d')] + $tren);
 require __DIR__ . '/includes/layout_bottom.php';

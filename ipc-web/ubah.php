@@ -155,7 +155,25 @@ if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<sp
         <button class="tombol" type="submit"><?= ikon('resolved') ?>Simpan</button>
       </div>
     </form>
-    <?php if ($nama === 'tiket'): $riwayat = $rec['riwayat'] ?? []; ?>
+    <?php if ($ccr): $aksi = $rec['aksi'] ?? []; $fa = array_column(field_aksi(esc_saran()), null, 1); // Action Taken: tambah/ubah/hapus lewat aksi.php, tombol diatur assets/js/ubah.js ?>
+    <div class="panel muncul" id="aksi">
+      <div class="panel-kepala"><div class="panel-judul"><?= ikon('resolved') ?><h2>Action taken</h2><span class="jumlah"><?= count($aksi) ?> aksi</span></div></div>
+      <div class="gulung"><table class="data"><thead><tr><th>No</th><th>Tanggal</th><th>Jam</th><th>Action taken</th><th>NOC</th><th>Esc</th><th>Aksi</th></tr></thead><tbody>
+        <?php foreach ($aksi as $i => $a): ?>
+        <tr><td><?= $i + 1 ?></td><td class="mono"><?= e(tgl_id($a['tanggal'], false)) ?></td><td class="mono"><?= e($a['jam']) ?></td><td class="lipat"><?= e($a['aksi']) ?></td><td title="<?= e($a['noc']) ?>"><?= e(nama_depan($a['noc'])) ?></td><td class="lipat"><?= atau_strip($a['esc']) ?></td>
+          <td class="aksi"><span class="aksi-grup"><button class="tombol-aksi" type="button" data-ubah-aksi="<?= e(json_aman($a)) ?>"><?= ikon('edit') ?>Ubah</button><button class="tombol-aksi hapus" type="button" data-hapus-aksi="<?= e($a['id']) ?>" aria-label="Hapus action taken nomor <?= $i + 1 ?>" title="Hapus"><?= ikon('trash') ?></button></span></td></tr>
+        <?php endforeach; ?>
+        <?= $aksi ? '' : baris_kosong(7, 'Aksi yang dilakukan untuk tiket ini akan tercatat di sini.') ?>
+      </tbody></table></div>
+      <form class="aksi-form" id="aksi-form" method="post" action="aksi.php" novalidate>
+        <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($rec['id']) ?>"><input type="hidden" name="op" value="tambah"><input type="hidden" name="aid" value="">
+        <input type="hidden" name="kembali" value="<?= e('ubah.php?t=tiket&id=' . urlencode($rec['id']) . '&kembali=' . urlencode($kembali)) ?>">
+        <div class="aksi-isian"><?php cetak_field($fa['a_tanggal'], date('Y-m-d')); cetak_field($fa['a_jam'], date('H:i')); cetak_field($fa['a_aksi']); cetak_field($fa['a_esc']); ?></div>
+        <div class="form-aksi"><button class="tombol abu" type="button" id="aksi-batal" hidden>Batal ubah</button><button class="tombol" type="submit"><?= ikon('plus') ?><span id="aksi-tombol">Tambah aksi</span></button></div>
+      </form>
+    </div>
+    <?php endif; ?>
+    <?php if ($nama === 'tiket' && !$ccr): $riwayat = $rec['riwayat'] ?? []; // CCR tidak menampilkan riwayat (diganti Action taken); riwayat tetap dicatat untuk Excel dan "Terakhir diubah" ?>
     <div class="panel muncul">
       <div class="panel-kepala"><div class="panel-judul"><?= ikon('clock') ?><h2>Riwayat tiket</h2><span class="jumlah"><?= count($riwayat) ?> catatan</span></div></div>
       <div class="gulung"><table class="data"><thead><tr><th>Waktu</th><th>Oleh</th><th>Kegiatan</th></tr></thead><tbody>
@@ -212,4 +230,5 @@ if ($galat) echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<sp
 </div>
 <?php
 if ($nama === 'tiket') data_json('data-tiket', [tiket_json($rec)]);
+if ($ccr) data_json('data-kontak', kontak_edp());   // isi otomatis nomor EDP/Teknisi (assets/js/ccr.js)
 require __DIR__ . '/includes/layout_bottom.php';

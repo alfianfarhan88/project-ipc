@@ -129,10 +129,9 @@ function field_ccr() {
         ['Jam open', 'jam', 'time'],
         ['Status', 'status', 'pilihan', ['Open', 'Close']],
         ['Keterangan', 'keterangan', 'textarea', 'contoh' => 'Gejala, hasil cek awal, atau tindakan yang sudah dilakukan'],
-        ['Nama EDP', 'edp', 'text', 'opsional' => true, 'contoh' => 'Nama EDP toko'],
-        ['Telepon EDP', 'telepon', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
-        ['Nama ACL', 'nama_acl', 'text', 'opsional' => true, 'contoh' => 'Nama teknisi ACL'],
-        ['No. ACL', 'no_acl', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
+        // Saran nama diisi assets/js/ccr.js dari kontak_edp() (includes/store.php), nomor telepon ikut terisi.
+        ['EDP/Teknisi', 'edp', 'teks_saran', [], 'opsional' => true, 'contoh' => 'Ketik nama EDP atau teknisi'],
+        ['No. Telepon', 'telepon', 'text', 'opsional' => true, 'contoh' => '08xx-xxxx-xxxx'],
         ['Escalation', 'escalation', 'text', 'opsional' => true, 'contoh' => 'Tim atau pihak tujuan eskalasi'],
     ]);
 }
@@ -140,8 +139,18 @@ function field_ccr() {
 const BAGIAN_CCR = [
     ['Lokasi toko', ['kode', 'nama_toko', 'cabang', 'snmp', 'ip_lan'], 'Ketik kode toko: nama toko, cabang, SNMP, dan IP LAN terisi otomatis bila tokonya ada di DB Map VSAT.'],
     ['Detail masalah', ['problem', 'no_co', 'tanggal', 'jam', 'status', 'keterangan'], ''],
-    ['Kontak dan eskalasi', ['edp', 'telepon', 'nama_acl', 'no_acl', 'escalation'], ''],
+    ['Kontak dan eskalasi', ['edp', 'telepon', 'escalation'], 'Ketik nama EDP/teknisi: nomor telepon terisi otomatis bila nama itu pernah dipakai di tiket CCR.'],
 ];
+
+// Isian Action Taken tiket CCR (panel di ubah.php, disimpan aksi.php). Berawalan a_ supaya tidak bentrok dengan isian tiket di halaman yang sama.
+function field_aksi(array $saran_esc = []) {
+    return kapital([
+        ['Tanggal', 'a_tanggal', 'date'],
+        ['Jam', 'a_jam', 'time'],
+        ['Action taken', 'a_aksi', 'text', 'maks' => 255, 'contoh' => 'Contoh RESTART MODEM'],
+        ['Esc', 'a_esc', 'teks_saran', $saran_esc, 'opsional' => true, 'contoh' => 'Contoh EDP'],
+    ]);
+}
 
 // $jenis: 'CCR' atau 'CO'. PIC CO diketik bebas (ada saran dari nama yang pernah dipakai).
 function field_tiket($jenis, $dengan_status = false) {

@@ -76,16 +76,26 @@ function store_baca($nama) {
     return $nama === 'tiket' ? array_map('tiket_normal', $isi) : $isi;
 }
 
-// Tiket CCR versi lama (status Inprogress/Resolved, kategori, PIC) -> isian CCR sekarang: status Open/Close, problem, nama ACL.
+// Tiket CCR versi lama -> isian CCR sekarang: status Open/Close (bukan Inprogress/Resolved), problem (bukan kategori),
+// dan satu kontak EDP/Teknisi (dulu Nama EDP + Nama ACL; dua nama berbeda digabung " / " supaya tidak hilang).
 // shortcut: disesuaikan setiap dibaca dan tersimpan sendiri saat ada tiket yang disimpan; hapus setelah data pindah ke database.
 function tiket_normal(array $r) {
-    if (($r['jenis'] ?? '') !== 'CCR' || isset($r['problem'])) return $r;
-    $r['status'] = in_array($r['status'] ?? '', ['Resolved', 'Cancel', 'Close'], true) ? 'Close' : 'Open';
-    $r['problem'] = mb_strtoupper($r['kategori'] ?? '');
-    $r['nama_acl'] = $r['pic'] ?? '';
-    $r['jam'] = substr($r['riwayat'][0]['waktu'] ?? '', 11, 5) ?: '00:00';
-    unset($r['kategori'], $r['pic']);
-    return $r + ['nama_toko' => '', 'snmp' => '', 'ip_lan' => '', 'no_co' => '', 'edp' => '', 'telepon' => '', 'no_acl' => '', 'escalation' => ''];
+    if (($r['jenis'] ?? '') !== 'CCR') return $r;
+    if (!isset($r['problem'])) {
+        $r['status'] = in_array($r['status'] ?? '', ['Resolved', 'Cancel', 'Close'], true) ? 'Close' : 'Open';
+        $r['problem'] = mb_strtoupper($r['kategori'] ?? '');
+        $r['nama_acl'] = $r['pic'] ?? '';
+        $r['jam'] = substr($r['riwayat'][0]['waktu'] ?? '', 11, 5) ?: '00:00';
+        unset($r['kategori'], $r['pic']);
+        $r += ['nama_toko' => '', 'snmp' => '', 'ip_lan' => '', 'no_co' => '', 'edp' => '', 'telepon' => '', 'escalation' => ''];
+    }
+    if (array_key_exists('nama_acl', $r)) {
+        foreach (['edp' => 'nama_acl', 'telepon' => 'no_acl'] as $baru => $lama) {
+            $r[$baru] = implode(' / ', array_unique(array_filter([$r[$baru] ?? '', $r[$lama] ?? ''], 'strlen')));
+        }
+        unset($r['nama_acl'], $r['no_acl']);
+    }
+    return $r;
 }
 
 function cari_data($nama, $id) {
@@ -119,6 +129,26 @@ function tiket_filter($jenis, array $status = []) {
         return strcmp($b['tanggal'] . ($b['jam'] ?? '') . $b['no'], $a['tanggal'] . ($a['jam'] ?? '') . $a['no']);
     });
     return $d;
+}
+
+// Kontak EDP/teknisi untuk isi otomatis form CCR: [NAMA => nomor telepon terbaru yang pernah diisi].
+// Nanti dengan database kontak cukup fungsi ini yang diganti, misalnya SELECT nama, telepon FROM kontak.
+function kontak_edp() {
+    $k = [];
+    foreach (tiket_filter('CCR') as $r) {   // terbaru dulu; nama tanpa nomor tetap jadi saran
+        $n = mb_strtoupper($r['edp'] ?? '');   // isian kapital; data lama bisa huruf campuran
+        if ($n !== '' && empty($k[$n])) $k[$n] = $r['telepon'] ?? '';
+    }
+    ksort($k);
+    return $k;
+}
+
+// Isian kolom Esc yang pernah dipakai di Action Taken, untuk saran saat mengetik.
+function esc_saran() {
+    $s = [];
+    foreach (store_baca('tiket') as $r) foreach ($r['aksi'] ?? [] as $a) if ($a['esc'] !== '') $s[$a['esc']] = true;
+    ksort($s);
+    return array_keys($s);
 }
 
 // Nama PIC yang pernah dipakai, untuk saran saat mengetik.

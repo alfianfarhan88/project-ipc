@@ -26,7 +26,7 @@ $isi = array_filter($semua, function ($r) use ($st, $hanya_saya, $saya) {
 $isi = tabel_cari($isi, $ccr
     ? function ($r) {
         return implode(' ', [$r['no'], $r['no_co'], $r['kode'], $r['nama_toko'], cabang_label($r['cabang']), $r['snmp'], $r['ip_lan'], $r['problem'],
-                             $r['status'], $r['nama_acl'], $r['edp'], $r['escalation'] ?? '', $r['noc'] ?? '']);
+                             $r['status'], $r['edp'], $r['escalation'] ?? '', $r['noc'] ?? '']);
     }
     : function ($r) {
         return implode(' ', [$r['no'], cabang_label($r['cabang']), $r['kode'], $r['pic'], $r['kategori'], $r['status'], $r['noc'] ?? '', umur_hari($r) . ' hari']);

@@ -26,7 +26,8 @@ foreach ($menu_samping as $grup_menu => $item_menu) {
     <dl class="info-grid" id="d-info"></dl>
     <?php if (bisa_input()): ?><section><h3>Ubah status cepat</h3><div class="status-cepat" id="d-status" role="group" aria-label="Ubah status"></div></section><?php endif; ?>
     <section><h3>Keterangan</h3><p id="d-ket"></p></section>
-    <section><h3>Riwayat</h3><ol class="garis-waktu" id="d-riwayat"></ol></section>
+    <section id="d-aksi-bagian"><h3>Action taken</h3><div id="d-aksi"></div></section>
+    <section id="d-riwayat-bagian"><h3>Riwayat</h3><ol class="garis-waktu" id="d-riwayat"></ol></section>
   </div>
   <div class="laci-kaki">
     <button class="tombol abu" type="button" id="d-salin"><?= ikon('copy') ?>Salin ringkasan</button>
@@ -80,7 +81,7 @@ foreach ($menu_samping as $grup_menu => $item_menu) {
 <form id="form-status" method="post" hidden><?= csrf_field() ?><span data-isian></span></form>
 <?php endif; ?>
 
-<script type="application/json" id="data-app"><?= json_aman(['saya' => $_SESSION['nama'] ?? '', 'input' => bisa_input(), 'kelola' => bisa_kelola(), 'halaman' => $halaman_palet]) ?></script>
+<script type="application/json" id="data-app"><?= json_aman(['saya' => $_SESSION['nama'] ?? '', 'input' => bisa_input(), 'kelola' => bisa_kelola(), 'diam' => batas_diam(), 'halaman' => $halaman_palet]) ?></script>
 <script src="assets/js/app.js"></script>
 <?php foreach ($skrip ?? [] as $s): ?><script src="assets/js/<?= $s ?>"></script>
 <?php endforeach; ?>

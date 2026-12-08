@@ -35,7 +35,7 @@ $menu_utama = [
     ],
 ];
 
-// Akun audit tidak perlu menu input.
+// Akun yang hanya melihat (audit, monitor) tidak perlu menu input.
 if (function_exists('bisa_input') && !bisa_input()) {
     unset($menu_utama['Web CCR']['open_new_ccr.php'], $menu_utama['Web CO']['open_new_co.php']);
 }

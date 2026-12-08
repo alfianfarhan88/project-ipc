@@ -2,7 +2,22 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/log.php';
 
-function sudah_login() { return !empty($_SESSION['login']); }
+// Sesi yang diam lebih dari batas_diam() detik diakhiri di sini, jadi berlaku untuk semua halaman dan fetch.
+// Setiap permintaan (termasuk auto refresh dan sesi.php dari app.js saat pengguna aktif) memperbarui waktu aktif.
+function sudah_login() {
+    if (empty($_SESSION['login'])) return false;
+    if (batas_diam() && time() - ($_SESSION['aktif'] ?? time()) > batas_diam()) { keluar('diam'); return false; }
+    $_SESSION['aktif'] = time();
+    return true;
+}
+
+// Catat ke log lalu akhiri sesi login. $sebab (manual, diam) dibaca login.php untuk pengumuman "sesi berakhir".
+function keluar($sebab) {
+    $diam = $sebab === 'diam';
+    catat_log($diam ? 'Logout otomatis' : 'Logout', $diam ? 'Web tidak digunakan ' . intdiv(BATAS_DIAM, 60) . ' menit' : '');
+    $_SESSION = ['keluar' => $sebab];
+    session_regenerate_id(true);
+}
 
 function wajib_login() {
     if (!sudah_login()) { header('Location: login.php'); exit; }
@@ -14,15 +29,17 @@ function wajib_login() {
 }
 
 /*
- * HAK AKSES (role di config.php harus salah satu: admin, user, audit)
- *   admin : semuanya, termasuk hapus, kelola toko, dan lihat log aktivitas
- *   user  : input dan ubah CCR dan CO saja
- *   audit : hanya melihat
+ * HAK AKSES (role di config.php harus salah satu: admin, noc, audit, monitor; besar kecil huruf bebas)
+ *   admin   : semuanya, termasuk hapus, kelola toko, dan lihat log aktivitas
+ *   noc     : input dan ubah CCR dan CO saja
+ *   audit   : hanya melihat
+ *   monitor : hanya melihat, tanpa logout otomatis (layar monitor NOC, keluar manual)
  * Role lain yang tidak dikenal diperlakukan seperti audit (hanya melihat).
  */
 function role() { return strtolower($_SESSION['role'] ?? ''); }
-function bisa_input()  { return in_array(role(), ['admin', 'user'], true); }
+function bisa_input()  { return in_array(role(), ['admin', 'noc'], true); }
 function bisa_kelola() { return role() === 'admin'; }
+function batas_diam()  { return role() === 'monitor' ? 0 : BATAS_DIAM; }   // 0 = tidak pernah logout otomatis
 // Catatan serah terima boleh dihapus penulisnya sendiri atau admin.
 function boleh_hapus_catatan(array $c) { return bisa_kelola() || (bisa_input() && ($c['user'] ?? '') === ($_SESSION['username'] ?? '')); }
 

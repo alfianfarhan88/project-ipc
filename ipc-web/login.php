@@ -5,6 +5,10 @@ require_once __DIR__ . '/includes/komponen.php';
 
 if (!empty($_SESSION['login'])) { header('Location: index.php'); exit; }
 
+// Pengumuman sesudah keluar (keluar() di includes/auth.php), tampil sekali.
+$pesan_keluar = ['manual' => ['Berhasil keluar.', 'Sesi Anda sudah berakhir.'],
+                 'diam'   => ['Sesi berakhir.', 'Anda keluar otomatis karena web tidak digunakan selama ' . intdiv(BATAS_DIAM, 60) . ' menit. Silakan masuk lagi.']][$_SESSION['keluar'] ?? ''] ?? null;
+unset($_SESSION['keluar']);
 $galat = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $u = trim($_POST['username'] ?? '');
@@ -47,7 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <div class="login-panel"><form class="kotak-login muncul" method="post">
     <img src="assets/img/logo-ipc.jpeg" alt="IPC">
     <h2>Selamat datang</h2><p class="subjudul">Masuk untuk melanjutkan ke dasbor.</p>
-    <?php if ($galat): ?><div class="pesan-galat" role="alert" style="margin:20px 0 0"><?= ikon('alert') ?><span><?= e($galat) ?></span></div><?php endif; ?>
+    <?php if ($galat): ?><div class="pesan-galat" role="alert" style="margin:20px 0 0"><?= ikon('alert') ?><span><?= e($galat) ?></span></div>
+    <?php elseif ($pesan_keluar): ?><div class="pesan-galat info" role="status" style="margin:20px 0 0"><?= ikon('info') ?><span><b><?= e($pesan_keluar[0]) ?></b> <?= e($pesan_keluar[1]) ?></span></div><?php endif; ?>
     <div class="tumpuk">
       <div class="field"><label for="u">Username</label><input id="u" name="username" type="text" autocomplete="username" required autofocus value="<?= e($_POST['username'] ?? '') ?>"></div>
       <div class="field"><label for="p">Password</label><div class="sandi"><input id="p" name="password" type="password" autocomplete="current-password" required><button class="ikon-tombol" type="button" id="lihat-sandi" aria-label="Tampilkan password" aria-pressed="false"><?= ikon('mata') ?></button></div></div>

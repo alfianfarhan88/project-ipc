@@ -37,7 +37,7 @@ require __DIR__ . '/layout_top.php';
 
 if ($galat !== '') echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<span>' . e($galat) . '</span></div>';
 if (!bisa_input()) {
-    if ($galat === '') echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<span>Akun Audit hanya bisa melihat data, tidak bisa menyimpan.</span></div>';
+    if ($galat === '') echo '<div class="pesan-galat" role="alert">' . ikon('alert') . '<span>Akun ' . e($_SESSION['role']) . ' hanya bisa melihat data, tidak bisa menyimpan.</span></div>';
     return;
 }
 $f = array_column($p['field'], null, 1);   // isian menurut nama
@@ -72,3 +72,4 @@ if ($ccr) $skrip = ['ccr.js'];
                                 : 'NOC dan tanggal terisi otomatis dari akun yang login.' ?> Nomor bisa bergeser jika ada tiket lain yang tersimpan lebih dulu.</p>
   </aside>
 </div>
+<?php if ($ccr) data_json('data-kontak', kontak_edp());   // isi otomatis nomor EDP/Teknisi (assets/js/ccr.js) ?>

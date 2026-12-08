@@ -26,3 +26,16 @@
     }, 250);
   });
 })();
+
+// Ketik nama EDP/Teknisi -> nomor telepon terisi dari kontak yang pernah dipakai (<script id="data-kontak">, kontak_edp() di includes/store.php).
+(function () {
+  var edp = $('#edp'), telp = $('#telepon'), data = $('#data-kontak');
+  if (!edp || !telp || !data) return;
+  var kontak = JSON.parse(data.textContent), terisi = '';   // terisi = nomor yang terakhir diisi otomatis
+  $('#saran_edp').innerHTML = Object.keys(kontak).map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+  edp.addEventListener('input', function () {
+    var no = kontak[edp.value.trim().toUpperCase()];   // nama disimpan kapital
+    if (no) { telp.value = terisi = no; }
+    else if (terisi && telp.value === terisi) { telp.value = terisi = ''; }   // nama diganti ke yang tidak dikenal: nomor isian otomatis dikosongkan, ketikan manual dibiarkan
+  });
+})();

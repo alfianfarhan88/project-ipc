@@ -22,15 +22,13 @@
             }
         ],
         "problem": "VSAT DOWN",
-        "nama_acl": "Budi Hartono",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Budi Hartono",
+        "telepon": ""
     },
     {
         "id": "seed-C-10",
@@ -60,15 +58,13 @@
             }
         ],
         "problem": "VSAT BAD PERFORMANCE",
-        "nama_acl": "Rina Wijaya",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Rina Wijaya",
+        "telepon": ""
     },
     {
         "id": "seed-C-9",
@@ -93,15 +89,13 @@
             }
         ],
         "problem": "VSAT DOWN",
-        "nama_acl": "Andi Saputra",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Andi Saputra",
+        "telepon": ""
     },
     {
         "id": "seed-C-8",
@@ -126,15 +120,13 @@
             }
         ],
         "problem": "VSAT BAD PERFORMANCE",
-        "nama_acl": "Dimas Pratama",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Dimas Pratama",
+        "telepon": ""
     },
     {
         "id": "seed-C-7",
@@ -164,15 +156,13 @@
             }
         ],
         "problem": "VSAT DOWN",
-        "nama_acl": "Sari Lestari",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Sari Lestari",
+        "telepon": ""
     },
     {
         "id": "seed-C-6",
@@ -197,15 +187,13 @@
             }
         ],
         "problem": "VSAT BAD PERFORMANCE",
-        "nama_acl": "Budi Hartono",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Budi Hartono",
+        "telepon": ""
     },
     {
         "id": "seed-C-5",
@@ -230,15 +218,14 @@
             }
         ],
         "problem": "VSAT DOWN",
-        "nama_acl": "Rina Wijaya",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
+        "edp": "Rina Wijaya",
         "telepon": "",
-        "no_acl": ""
+        "aksi": []
     },
     {
         "id": "seed-C-4",
@@ -268,15 +255,13 @@
             }
         ],
         "problem": "VSAT BAD PERFORMANCE",
-        "nama_acl": "Andi Saputra",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Andi Saputra",
+        "telepon": ""
     },
     {
         "kode": "K4M2",
@@ -290,10 +275,8 @@
         "jam": "08:00",
         "status": "Close",
         "keterangan": "",
-        "edp": "",
+        "edp": "Sari Lestari",
         "telepon": "",
-        "nama_acl": "Sari Lestari",
-        "no_acl": "",
         "id": "seed-C-2",
         "jenis": "CCR",
         "no": "26IPC27110010",
@@ -354,15 +337,13 @@
             }
         ],
         "problem": "VSAT DOWN",
-        "nama_acl": "Budi Hartono",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Budi Hartono",
+        "telepon": ""
     },
     {
         "cabang": "G033",
@@ -397,15 +378,13 @@
             }
         ],
         "problem": "VSAT BAD PERFORMANCE",
-        "nama_acl": "Rina Wijaya",
         "jam": "08:00",
         "nama_toko": "",
         "snmp": "",
         "ip_lan": "",
         "no_co": "",
-        "edp": "",
-        "telepon": "",
-        "no_acl": ""
+        "edp": "Rina Wijaya",
+        "telepon": ""
     },
     {
         "id": "seed-L-14",

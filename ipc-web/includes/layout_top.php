@@ -55,7 +55,7 @@ function lencana($file) {
   </nav>
   <div class="pengguna">
     <?= avatar($nama_pengguna, $foto) ?>
-    <span><b><?= e($nama_pengguna) ?></b><span class="peran"><?= e(ucfirst(role() ?: 'pengguna')) ?></span></span>
+    <span><b><?= e($nama_pengguna) ?></b><span class="peran"><?= e($_SESSION['role'] ?: 'Pengguna') ?></span></span>
     <a class="keluar" href="logout.php" aria-label="Keluar" title="Keluar"><?= ikon('logout') ?></a>
   </div>
 </aside>
@@ -65,7 +65,7 @@ function lencana($file) {
     <button class="ikon-tombol tombol-menu" type="button" id="tombol-menu" aria-label="Buka menu" aria-controls="samping" aria-expanded="false"><?= ikon('menu') ?></button>
     <div class="remah"><?= ikon('home', 'width:16px;height:16px') ?><span>Monitoring VSAT</span><span>/</span><b><?= e($judul) ?></b></div>
     <button class="cari-global" type="button" id="buka-palet"><?= ikon('search') ?><span>Cari tiket, toko, atau halaman</span><kbd>Ctrl K</kbd></button>
-    <div class="waktu"><span><?= tanggal_id() ?></span><span class="jam" id="jam"><?= date('H:i:s') ?></span></div>
+    <div class="waktu"><span id="tanggal"><?= tanggal_id() ?></span><span class="jam" id="jam"><?= date('H:i:s') ?></span></div>
     <div class="aksi-atas">
       <button class="chip-auto" type="button" id="auto" aria-pressed="false" title="Muat ulang data otomatis tiap 60 detik"><?= ikon('refresh') ?><span id="auto-teks">Auto</span></button>
       <button class="ikon-tombol lonceng" type="button" popovertarget="notif" aria-label="Catatan serah terima"><?= ikon('bell') ?><span class="titik-baru" id="titik-baru" hidden></span></button>

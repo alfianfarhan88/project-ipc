@@ -140,9 +140,9 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 .sapaan-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .kaca{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(8px);color:var(--ink-2);font-size:12.5px;font-weight:600}
 .kaca i{width:7px;height:7px;border-radius:50%;background:var(--w,var(--open))}
-.grid-ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:16px;margin-bottom:16px}
-/* kartu CCR & CO berbagi baris grid (subgrid): judul, donat, dan legenda selalu sejajar walau panjang teks dan jumlah status berbeda */
-.grid-ringkas>.panel{grid-row:span 3}
+.grid-ringkas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr auto;gap:16px;margin-bottom:16px}
+/* kartu CCR & CO berbagi baris grid (subgrid): judul, donat, legenda, dan tiket masuk harian selalu sejajar walau panjang teks dan jumlah status berbeda */
+.grid-ringkas>.panel{grid-row:span 4}
 .grid-ringkas>.kartu{display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
 .kartu{display:flex;flex-direction:column;padding:22px 24px}
 .kartu-kepala{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
@@ -168,6 +168,10 @@ kbd{white-space:nowrap;padding:0 6px;border:1px solid var(--border-2);border-rad
 .legenda svg{flex-shrink:0;width:14px;height:14px;color:var(--muted);opacity:0;transition:opacity .15s}
 .legenda a:hover svg{opacity:1}
 .legenda .pisah{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+/* "kemarin" turun ke baris berikutnya (rata kanan) bila kartu sempit atau angkanya ribuan */
+.masuk-harian{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--border);color:var(--ink-2);font-size:13.5px}
+.masuk-harian b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.masuk-harian small{margin-left:auto;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .kartu-gelap{border:0;background:var(--navy);color:#fff}
 .status-toko{padding:26px 24px 20px;text-align:center}
 .status-toko .donat{width:150px;margin:0 auto 18px}
@@ -437,6 +441,13 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 .form-info p{margin:14px 0 0}
 /* ubah lengkap */
 .field.full{grid-column:1/-1}
+/* Action taken (ubah.php, CCR): isian sebaris di layar lebar, bertumpuk bila sempit; kolom Action taken paling lebar */
+#aksi{scroll-margin-top:80px}   /* kembali dari aksi.php ke #aksi: judul panel tidak tertutup bar atas (64px) */
+.aksi-form{border-top:1px solid var(--border)}
+.aksi-isian{display:flex;flex-wrap:wrap;gap:12px 16px;padding:16px 18px}
+.aksi-isian .field{flex:1 1 140px}
+.aksi-isian .field:nth-child(3){flex:4 1 260px}
+#aksi td.lipat:nth-child(4){min-width:200px}   /* kolom Action taken */
 .field [aria-invalid=true]{border-color:var(--cancel)}
 .kembali{display:inline-flex;align-items:center;gap:4px;margin-bottom:8px;font-size:13px}
 .kembali svg{width:14px;height:14px;transform:rotate(180deg)}
@@ -549,7 +560,8 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 .monitor .kartu{display:flex;padding:18px 20px}
 .monitor .kartu-kepala{margin-bottom:8px}
 .monitor .kartu .donat{width:clamp(120px,17vh,190px);margin:0 auto}
-.monitor .legenda{margin-top:12px}
+.monitor .legenda{margin:12px 0 auto}   /* auto: baris "Masuk hari ini" turun ke dasar kartu, sejajar di CCR dan CO */
+.monitor .masuk-harian{margin-top:8px;padding-top:8px}
 .monitor .legenda a{padding:4px 10px}
 .monitor .status-toko{flex:1;display:flex;flex-direction:column;justify-content:center}
 .monitor .status-toko .donat{width:clamp(150px,24vh,250px)}
@@ -607,6 +619,7 @@ dialog::backdrop{background:rgb(11 18 32/.45)}
 /* pesan gagal dari server (mis. tes database), pasangan .pesan-ok */
 .pesan-galat{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:14px 18px;border:1px solid color-mix(in srgb,var(--cancel) 35%,transparent);border-radius:var(--r);background:var(--cancel-wash);color:var(--cancel-ink)}
 .pesan-galat b{color:var(--ink)}
+.pesan-galat.info{border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accent-wash);color:var(--accent)}   /* pengumuman, mis. sesi berakhir (login.php) */
 /* isi yang diganti auto refresh tidak dianimasikan ulang */
 .tanpa-animasi .muncul{animation:none}
 
